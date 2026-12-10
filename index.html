@@ -1,5 +1,9 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>BrynnOS 98</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* Links always get the hand cursor. Declared last (and !important) because several components
+   reset their buttons with all:unset and would otherwise fall back to the arrow. */
+a[href],a[href] *,.ie8-page button,.ie8-page button *,.ie8-sugg button,.ie8-sugg button *{cursor:var(--hand) !important}
+</style></head><body>
+<title>BrynnOS XP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
@@ -16,6 +20,12 @@
   --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --f-term:"IBM Plex Mono", ui-monospace, Menlo, monospace;
   --bar-h:42px;
+  --text:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='24' viewBox='0 0 14 24'><path d='M3 2h3l1 1 1-1h3M7 3v18M3 22h3l1-1 1 1h3M5 12h4' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round'/><path d='M3 2h3l1 1 1-1h3M7 3v18M3 22h3l1-1 1 1h3M5 12h4' fill='none' stroke='black' stroke-width='1.2' stroke-linecap='round'/></svg>") 7 12, text;
+  --ns:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='26' viewBox='0 0 14 26'><path d='M7 1.5L1.5 7.5h3.5v11H1.5L7 24.5l5.5-6H9v-11h3.5z' fill='white' stroke='black' stroke-width='1.2' stroke-linejoin='round'/></svg>") 7 13, ns-resize;
+  --ew:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='14' viewBox='0 0 26 14'><path d='M1.5 7L7.5 1.5V5h11V1.5l6 5.5-6 5.5V9h-11v3.5z' fill='white' stroke='black' stroke-width='1.2' stroke-linejoin='round'/></svg>") 13 7, ew-resize;
+  --nwse:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'><path d='M2 2h8L7.2 4.8l10 10L20 12v8h-8l2.8-2.8-10-10L2 10z' fill='white' stroke='black' stroke-width='1.2' stroke-linejoin='round'/></svg>") 11 11, nwse-resize;
+  --nesw:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'><path d='M20 2v8l-2.8-2.8-10 10L10 20H2v-8l2.8 2.8 10-10L12 2z' fill='white' stroke='black' stroke-width='1.2' stroke-linejoin='round'/></svg>") 11 11, nesw-resize;
+  --cross:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='23' height='23' viewBox='0 0 23 23'><path d='M11.5 1v8M11.5 14v8M1 11.5h8M14 11.5h8' stroke='white' stroke-width='3.4' stroke-linecap='round'/><path d='M11.5 1v8M11.5 14v8M1 11.5h8M14 11.5h8' stroke='black' stroke-width='1.2' stroke-linecap='round'/></svg>") 11 11, crosshair;
   --arrow:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='26' viewBox='0 0 18 26'><path d='M1.5 1.5v19l4.6-4.4 3.1 7.2 3-1.3-3.1-7h6.4z' fill='white' stroke='black' stroke-width='1.2' stroke-linejoin='round'/></svg>") 1 1, default;
   --hand:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='24' viewBox='0 0 22 24'><path d='M7 1.5c.9 0 1.6.7 1.6 1.6V9h.6V7.6c0-.9.7-1.6 1.6-1.6s1.6.7 1.6 1.6V9.5h.6V8.7c0-.9.7-1.6 1.6-1.6s1.6.7 1.6 1.6V10.5h.4c.1-.8.8-1.4 1.6-1.4.9 0 1.6.7 1.6 1.6v5.6c0 3.4-2.5 6.2-6 6.2h-2.2c-2.2 0-3.600-1.1-4.8-2.8L2.6 14.2c-.6-.8-.3-1.9.6-2.3.8-.4 1.6 0 2.1.7l.1.1V3.1c0-.9.7-1.6 1.6-1.6z' fill='white' stroke='black' stroke-width='1.1' stroke-linejoin='round'/></svg>") 7 1, pointer;
   color-scheme:light;
@@ -23,7 +33,9 @@
 html,body{height:100%}
 html,body,.desktop,.win,.taskbar{cursor:var(--arrow)}
 a[href],a[href] *{cursor:var(--hand)}
-#termin{cursor:text}
+button,select,label,summary,[role=button],input[type=checkbox],input[type=radio],input[type=range],input[type=button],input[type=submit]{cursor:var(--arrow)}
+input:not([type]),input[type=text],input[type=search],input[type=email],input[type=url],textarea,[contenteditable=true],#termin{cursor:var(--text)}
+.ie8-site button,.ie8-more,.ie8-side .body button,.ie8-links button,.ie8-tour,.ie8-card{cursor:var(--hand)}
 body{margin:0;background:var(--desk);color:var(--ink);font:15px/1.5 var(--f-body);overflow:hidden;-webkit-font-smoothing:antialiased}
 .desktop{position:fixed;inset:0 0 calc(var(--bar-h) + env(safe-area-inset-bottom,0px)) 0;
   background:radial-gradient(var(--desk-dot) 1px,transparent 1.2px) 0 0/6px 6px,var(--desk);overflow:hidden}
@@ -43,14 +55,14 @@ body{margin:0;background:var(--desk);color:var(--ink);font:15px/1.5 var(--f-body
 body:not(.xp) .marquee{border:1px dotted #fff;background:transparent}
 .icon.sel svg{filter:drop-shadow(1px 1px 0 rgba(0,0,0,.35)) brightness(.75) sepia(1) hue-rotate(185deg) saturate(3)}
 .rz{position:absolute;z-index:3;touch-action:none}
-.rz.n{top:-4px;left:8px;right:8px;height:8px;cursor:ns-resize}
-.rz.s{bottom:-4px;left:8px;right:8px;height:8px;cursor:ns-resize}
-.rz.e{right:-4px;top:8px;bottom:8px;width:8px;cursor:ew-resize}
-.rz.w{left:-4px;top:8px;bottom:8px;width:8px;cursor:ew-resize}
-.rz.ne{top:-4px;right:-4px;width:14px;height:14px;cursor:nesw-resize}
-.rz.sw{bottom:-4px;left:-4px;width:14px;height:14px;cursor:nesw-resize}
-.rz.nw{top:-4px;left:-4px;width:14px;height:14px;cursor:nwse-resize}
-.rz.se{bottom:-4px;right:-4px;width:16px;height:16px;cursor:nwse-resize}
+.rz.n{top:-4px;left:8px;right:8px;height:8px;cursor:var(--ns)}
+.rz.s{bottom:-4px;left:8px;right:8px;height:8px;cursor:var(--ns)}
+.rz.e{right:-4px;top:8px;bottom:8px;width:8px;cursor:var(--ew)}
+.rz.w{left:-4px;top:8px;bottom:8px;width:8px;cursor:var(--ew)}
+.rz.ne{top:-4px;right:-4px;width:14px;height:14px;cursor:var(--nesw)}
+.rz.sw{bottom:-4px;left:-4px;width:14px;height:14px;cursor:var(--nesw)}
+.rz.nw{top:-4px;left:-4px;width:14px;height:14px;cursor:var(--nwse)}
+.rz.se{bottom:-4px;right:-4px;width:16px;height:16px;cursor:var(--nwse)}
 .win.max .rz{display:none}
 .grip{position:absolute;right:4px;bottom:4px;width:12px;height:12px;pointer-events:none;
   background:linear-gradient(135deg,transparent 0 45%,var(--sh) 45% 52%,transparent 52% 64%,var(--sh) 64% 71%,transparent 71% 83%,var(--sh) 83% 90%,transparent 90%)}
@@ -94,7 +106,7 @@ body.resizing,body.resizing *{user-select:none}
 .chip{font:12px var(--f-display);padding:2px 8px;background:var(--face-lt);border:1px solid var(--sh)}
 .todo{background:var(--amber-soft);border-bottom:1px dashed var(--amber);padding:0 3px}
 .btn{all:unset;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:var(--face);color:var(--ink);font:14px var(--f-display);cursor:var(--arrow)}
-.btn:disabled{opacity:.45;cursor:default}
+.btn:disabled{opacity:.45;cursor:var(--arrow)}
 .btn:active{box-shadow:inset 1px 1px var(--dk),inset -1px -1px var(--hi)}
 .btn:focus-visible{outline:1px dotted var(--ink);outline-offset:-5px}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
@@ -135,6 +147,13 @@ body.resizing,body.resizing *{user-select:none}
 .term form{display:flex;gap:0}
 .term .p{white-space:pre}
 .term input{all:unset;flex:1;min-width:0;color:var(--term-fg);font:inherit;caret-color:var(--term-fg)}
+.term{outline:none}
+.term.busy form{opacity:.45}
+.term-hint{display:flex;flex-wrap:wrap;gap:4px 14px;opacity:.75;font-size:13px;padding:2px 0 0}
+.term-hint .on{background:var(--term-fg);color:var(--term-bg);padding:0 3px}
+.term-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:8px;border-top:1px dashed rgba(158,240,184,.25)}
+.term-chips button{all:unset;cursor:var(--arrow);font:12px var(--f-term);color:var(--term-fg);border:1px solid rgba(158,240,184,.4);border-radius:3px;padding:2px 7px}
+.term-chips button:hover,.term-chips button:focus-visible{background:rgba(158,240,184,.15);outline:none}
 
 /* taskbar */
 .taskbar{position:fixed;left:0;right:0;bottom:0;height:var(--bar-h);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));box-sizing:content-box;background:var(--face);display:flex;gap:4px;align-items:center;box-shadow:inset 0 1px var(--hi),inset 0 2px var(--face-lt);z-index:9000}
@@ -314,7 +333,7 @@ body.xp .ms-c.open{background:#f5f3ea}
 .xe-addr .fld svg{width:16px;height:16px;flex:none}
 .xe-go{all:unset;display:flex;align-items:center;gap:4px;font:13px var(--f-display);color:#000;cursor:var(--arrow)}
 .xe-go:focus-visible{outline:1px dotted #000;outline-offset:2px}
-.xe-addr input{all:unset;flex:1;min-width:0;font:13px var(--f-display);color:#000;cursor:text}
+.xe-addr input{all:unset;flex:1;min-width:0;font:13px var(--f-display);color:#000;cursor:var(--text)}
 .xe-err{padding:4px 10px;font:12.5px var(--f-display);color:#9a2a17;background:#fff4f1;border-bottom:1px solid #d8452e}
 .xe-go i{font-style:normal;width:20px;height:20px;display:grid;place-items:center;color:#fff;background:linear-gradient(#5cc15c,#2e8f22);border-radius:3px;font-size:12px}
 .xe-main{flex:1;min-height:0;display:flex}
@@ -333,12 +352,77 @@ body.xp .ms-c.open{background:#f5f3ea}
 .xe-i:focus-visible span{outline:1px dotted #000}
 @media (max-width:640px){.xe-side{display:none}}
 .smenu ul{max-height:calc(100vh - 130px);overflow:auto}
-.ie{display:flex;flex-direction:column;height:100%;background:var(--face)}
-.ie-bar{display:flex;gap:8px;align-items:center;padding:6px 8px;font:13px var(--f-display);color:var(--ink)}
-.ie-bar input{flex:1;min-width:0;font:13px var(--f-display);padding:3px 6px;border:1px solid #7f9db9}
-.ie-links{display:flex;gap:6px;padding:0 8px 6px}.ie-links .btn{padding:2px 10px;font-size:12.5px}
-.ie iframe{flex:1;min-height:200px;border:0;background:#fff;margin:0 3px}
-.ie-note{padding:4px 8px;font:12px var(--f-display);color:var(--ink-soft)}
+.ie8{display:flex;flex-direction:column;height:100%;background:#dfe8f6;font:12px Tahoma,"Segoe UI",var(--f-display),sans-serif;color:#000}
+.ie8 button{font:inherit;color:inherit}
+.ie8-nav{display:flex;align-items:center;gap:4px;padding:4px 6px;background:linear-gradient(#fdfeff,#dbe6f5 55%,#cbd9ee);border-bottom:1px solid #a7bcd9}
+.ie8-rnd{all:unset;box-sizing:border-box;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;cursor:var(--arrow);border:1px solid #4b78b8;
+  background:radial-gradient(circle at 38% 28%,#fff 0,#cfe2fa 22%,#6fa1e0 60%,#2d63b4 100%);box-shadow:inset 0 -2px 3px rgba(0,0,0,.18)}
+.ie8-rnd svg{width:14px;height:14px}.ie8-rnd:disabled{cursor:var(--arrow);filter:grayscale(1) opacity(.55)}
+.ie8-rnd:not(:disabled):hover{filter:brightness(1.08)}
+.ie8-hist{all:unset;font-size:9px;color:#36507a;padding:0 2px;cursor:var(--arrow)}
+.ie8-addr{position:relative;flex:1;min-width:120px;display:flex;align-items:center;height:22px;background:#fff;border:1px solid #7f9db9;box-shadow:inset 0 1px 1px rgba(0,0,0,.08)}
+.ie8-addr .ico{display:grid;place-items:center;width:20px}.ie8-addr .ico svg{width:15px;height:15px}
+.ie8-addr input{all:unset;flex:1;min-width:0;height:100%;padding:0 4px;font:12px Tahoma,"Segoe UI",sans-serif;color:#000;cursor:var(--text)}
+.ie8-dd{all:unset;width:17px;height:100%;display:grid;place-items:center;cursor:var(--arrow);border-left:1px solid #c8d4e6;background:linear-gradient(#f8fbff,#dfe8f5);font-size:9px;color:#36507a}
+.ie8-sq{all:unset;box-sizing:border-box;width:22px;height:22px;display:grid;place-items:center;cursor:var(--arrow);border:1px solid #9fb4d4;border-radius:2px;background:linear-gradient(#fff,#e2ebf7)}
+.ie8-sq:hover{border-color:#3c7be0;background:linear-gradient(#fff,#cfe0f7)}.ie8-sq svg{width:14px;height:14px}
+.ie8-search{display:flex;align-items:center;width:clamp(150px,26%,250px);height:22px;margin-left:6px;background:#fff;border:1px solid #7f9db9}
+.ie8-search .ico{display:grid;place-items:center;width:20px}.ie8-search .ico svg{width:13px;height:13px}
+.ie8-search input{all:unset;flex:1;min-width:0;padding:0 4px;font:12px Tahoma,"Segoe UI",sans-serif;color:#000}
+.ie8-search input::placeholder{color:#8a8a8a}
+.ie8-search button{all:unset;width:26px;height:100%;display:grid;place-items:center;cursor:var(--arrow);border-left:1px solid #c8d4e6;background:linear-gradient(#f8fbff,#dfe8f5)}.ie8-search button svg{width:13px;height:13px}
+.ie8-sugg{position:absolute;left:-1px;right:-1px;top:calc(100% + 1px);z-index:5;background:#fff;border:1px solid #7f9db9;box-shadow:2px 3px 6px rgba(0,0,0,.25);padding:3px 0}
+.ie8-sugg button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:10px;width:100%;padding:3px 10px 3px 24px;cursor:var(--arrow);color:#1a3f8f}
+.ie8-sugg button small{color:#555}.ie8-sugg button:hover,.ie8-sugg button.on{background:#dbe8fb}
+.ie8-sugg hr{border:0;border-top:1px solid #e3e3e3;margin:3px 0}
+.ie8-sugg .goto{color:#555}
+.ie8-menu{display:flex;gap:2px;padding:1px 4px;background:#f3f6fb;border-bottom:1px solid #c6d3e7}
+.ie8-menu span{padding:2px 6px;cursor:var(--arrow)}.ie8-menu span:hover{background:#dbe8fb;outline:1px solid #a8c4ec}
+.ie8-bar{display:flex;align-items:flex-end;gap:6px;padding:3px 6px 0;background:linear-gradient(#f5f8fd,#dde7f5);border-bottom:1px solid #9fb4d4}
+.ie8-fav{all:unset;display:flex;align-items:center;gap:4px;padding:3px 6px 4px;cursor:var(--arrow);border:1px solid transparent;border-radius:2px;margin-bottom:2px}
+.ie8-fav:hover{border-color:#a8c4ec;background:#eef4fd}.ie8-fav svg{width:14px;height:14px}
+.ie8-tab{display:flex;align-items:center;gap:5px;max-width:220px;min-width:0;padding:4px 10px 5px;background:#fff;border:1px solid #9fb4d4;border-bottom:0;border-radius:3px 3px 0 0;margin-bottom:-1px;white-space:nowrap}
+.ie8-tab svg{flex:0 0 14px;width:14px;height:14px}.ie8-tab span{overflow:hidden;text-overflow:ellipsis}
+.ie8-cmd{margin-left:auto;display:flex;align-items:center;gap:2px;padding-bottom:3px}
+.ie8-cmd button{all:unset;display:flex;align-items:center;gap:3px;padding:2px 5px;cursor:var(--arrow);border:1px solid transparent;border-radius:2px}
+.ie8-cmd button:hover{border-color:#a8c4ec;background:#eef4fd}.ie8-cmd svg{width:15px;height:15px}.ie8-cmd i{font-style:normal;font-size:8px;color:#36507a}
+.ie8-page{flex:1;overflow:auto;background:#fff;border-left:1px solid #9fb4d4;border-right:1px solid #9fb4d4;font:13px/1.45 "Segoe UI",Tahoma,var(--f-display),sans-serif;color:#333}
+.ie8-wrap{max-width:900px;margin:0 auto;padding:10px 22px 22px}
+.ie8-site{display:flex;flex-wrap:wrap;gap:4px 26px;padding:6px 0 10px;border-bottom:1px solid #e2e2e2;margin-bottom:14px}
+.ie8-site button{all:unset;cursor:var(--arrow);color:#333;font-size:14px}.ie8-site button:first-child{color:#2f8fd8}.ie8-site button:hover{text-decoration:underline}
+.ie8-main{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:22px}
+.ie8-hero{position:relative;display:flex;align-items:center;gap:16px;min-height:150px;background:linear-gradient(90deg,#1b5fa8,#2f80c9 55%,#2873bd);color:#fff;padding:14px 18px 14px 14px}
+.ie8-hero .mono{flex:0 0 112px;height:122px;display:grid;place-items:center;background:#fff;border:1px solid #9dc2e8;box-shadow:0 2px 6px rgba(0,0,0,.3);color:#1b5fa8;text-align:center}
+.ie8-hero .mono b{display:block;font:700 40px/1 Georgia,"Times New Roman",serif;letter-spacing:-1px}.ie8-hero .mono small{display:block;font-size:11px;color:#3a6ea8;margin-top:4px}
+.ie8-hero h3{margin:0 0 8px;font:400 25px/1.2 "Segoe Print","Bradley Hand","Comic Neue","Comic Sans MS",cursive;color:#fff;text-transform:none;letter-spacing:0;border:0;padding:0}
+.ie8-hero p{margin:0;font-size:12.5px;color:#d8e9fb}
+.ie8-h{margin:16px 0 8px;font:400 18px "Segoe UI",Tahoma,sans-serif;color:#e8732b;text-transform:none;letter-spacing:0;border:0;padding:0}
+.ie8-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px}
+.ie8-feat h5{margin:0 0 6px;font:600 15px "Segoe UI",Tahoma,sans-serif;color:#444;text-transform:none;letter-spacing:0}
+.ie8-feat .row{display:flex;gap:10px}.ie8-feat .row svg{flex:0 0 30px;width:30px;height:30px}
+.ie8-feat p{margin:0 0 8px;font-size:12.5px;color:#444}
+.ie8-more{all:unset;cursor:var(--arrow);display:inline-flex;align-items:center;gap:6px;color:#1a5fb4;font-size:12.5px;margin-top:2px}
+.ie8-more::before{content:"";width:13px;height:13px;border-radius:50%;background:#1a5fb4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 2l3 3-3 3' fill='none' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E") center/9px no-repeat}
+.ie8-more:hover{text-decoration:underline}
+.ie8-side{display:flex;flex-direction:column;gap:16px}
+.ie8-side section{display:grid;grid-template-columns:1fr 42px;gap:4px 8px;align-items:start}
+.ie8-side h6{grid-column:1;margin:0;font:400 14px/1.25 "Segoe UI",Tahoma,sans-serif;color:#3c9c3c;text-transform:none;letter-spacing:0}
+.ie8-side .art{grid-column:2;grid-row:1 / span 2;width:40px;height:40px}.ie8-side .art svg{width:40px;height:40px}
+.ie8-side .body{grid-column:1;font-size:12px;color:#1a5fb4}
+.ie8-side .body button,.ie8-side .body a{all:unset;cursor:var(--arrow);color:#1a5fb4;display:block}.ie8-side .body button:hover,.ie8-side .body a:hover{text-decoration:underline}
+.ie8-tour{all:unset;cursor:var(--arrow);display:inline-block;margin-top:4px;padding:3px 10px;background:linear-gradient(#5aa9ee,#2a7fd0);border:1px solid #1f68b3;color:#fff !important;font-size:12px}
+.ie8-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 18px}
+.ie8-links a,.ie8-links button{all:unset;cursor:var(--arrow);display:flex;align-items:center;gap:8px;padding:3px 0;color:#1a5fb4}
+.ie8-links a:hover,.ie8-links button:hover{text-decoration:underline}.ie8-links svg{width:18px;height:18px;flex:0 0 18px}
+.ie8-links small{color:#777}
+.ie8-status{display:flex;align-items:center;gap:0;height:22px;background:linear-gradient(#f3f6fb,#dde6f3);border-top:1px solid #9fb4d4;font-size:11.5px}
+.ie8-status > span{padding:0 8px;border-right:1px solid #b9c8de;height:100%;display:flex;align-items:center;white-space:nowrap}
+.ie8-status #ie-status{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.ie8-prog{width:120px}.ie8-prog i{display:block;width:100%;height:11px;border:1px solid #8aa0bf;background:#fff}
+.ie8-prog i b{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#37c837 0 6px,#fff 6px 8px);transition:width .5s ease}
+.ie8-prog[hidden]{display:none !important}
+.ie8-zone svg{width:13px;height:13px;margin-right:4px}
+@media (max-width:640px){.ie8-search,.ie8-menu,.ie8-cmd span.t,.ie8-hist{display:none}.ie8-main,.ie8-cols{grid-template-columns:1fr}.ie8-hero{flex-direction:column;align-items:flex-start}.ie8-zone,.ie8-zoom{display:none}}
 .msn{display:flex;flex-direction:column;height:100%;background:var(--face)}
 .msn-top{padding:8px 10px;font:13px var(--f-display);border-bottom:1px solid var(--sh);color:var(--ink)}
 .msn-log{flex:1;overflow:auto;background:#fff;margin:6px;padding:8px;font:13.5px/1.45 var(--f-display);color:var(--ink)}
@@ -369,7 +453,7 @@ body.xp .ms-c.open{background:#f5f3ea}
 .sc.back{background:repeating-linear-gradient(45deg,#2b5fd0 0 4px,#1a4ab4 4px 8px);border-color:#fff;outline:1px solid #123}
 .sc.sel{outline:2px solid #f0a43a;z-index:2}
 .sol{user-select:none}
-.sol-board .sc:not(.back){touch-action:none;cursor:grab}
+.sol-board .sc:not(.back){touch-action:none;cursor:var(--hand)}
 .sol-ghost{position:fixed;z-index:9800;width:52px;height:72px;pointer-events:none;filter:drop-shadow(3px 5px 4px rgba(0,0,0,.4))}
 .pnt{display:flex;flex-direction:column;height:100%;background:var(--face);overflow:auto}
 .pnt-tools{display:flex;flex-wrap:wrap;gap:6px;padding:6px;align-items:center}
@@ -377,7 +461,7 @@ body.xp .ms-c.open{background:#f5f3ea}
 .pnt-tools .btn[aria-pressed="true"]{box-shadow:inset 1px 1px var(--dk),inset -1px -1px var(--hi);background:var(--face-lt)}
 .pnt-c{all:unset;width:22px;height:22px;border:1px solid #000;box-sizing:border-box;cursor:var(--arrow)}
 .pnt-c.on{outline:2px solid #f0a43a}
-.pnt canvas{background:#fff;margin:0 6px 6px;max-width:calc(100% - 12px);height:auto;touch-action:none;border:1px solid #7f9db9;align-self:flex-start;cursor:crosshair}
+.pnt canvas{background:#fff;margin:0 6px 6px;max-width:calc(100% - 12px);height:auto;touch-action:none;border:1px solid #7f9db9;align-self:flex-start;cursor:var(--cross)}
 .np{display:block;width:100%;height:100%;border:0;resize:none;box-sizing:border-box;padding:8px;font:14px/1.5 var(--f-term);background:#fff;color:var(--ink);outline:none}
 .calc{padding:10px;background:var(--face);height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:8px}
 .calc-d{background:#fff;text-align:right;font:600 26px var(--f-term);padding:6px 8px;min-height:44px;overflow:hidden;color:var(--ink)}
@@ -461,7 +545,7 @@ body.xp .smenu .side{border-radius:7px 7px 0 0;padding:10px 14px}
   @keyframes shake{0%,100%{transform:none}20%{transform:translate(-8px,3px)}40%{transform:translate(8px,-3px)}60%{transform:translate(-6px,2px)}80%{transform:translate(6px,-2px)}}
 }</style>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="xPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3e9f2"/></linearGradient><linearGradient id="xFold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset="0.6" stop-color="#f6cf5a"/><stop offset="1" stop-color="#e6ad35"/></linearGradient><linearGradient id="xFoldBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c55a"/><stop offset="1" stop-color="#cf9628"/></linearGradient><linearGradient id="xGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f9fb"/><stop offset="1" stop-color="#bcd1dc"/></linearGradient><linearGradient id="xGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ad35a"/><stop offset="1" stop-color="#2e8f22"/></linearGradient><linearGradient id="xGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset="0.55" stop-color="#f2c03a"/><stop offset="1" stop-color="#c88d12"/></linearGradient><linearGradient id="xWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a2a"/><stop offset="1" stop-color="#5a3a17"/></linearGradient><linearGradient id="xTitle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d8bff"/><stop offset="0.5" stop-color="#0a55e0"/><stop offset="1" stop-color="#0a3fb0"/></linearGradient><linearGradient id="xMon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f8fa"/><stop offset="1" stop-color="#b5bcc7"/></linearGradient><linearGradient id="xEnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d8e1ed"/></linearGradient><radialGradient id="xBlueBall" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#9cccff"/><stop offset="0.55" stop-color="#2a6fe0"/><stop offset="1" stop-color="#0b3b9e"/></radialGradient><radialGradient id="xGreenBall" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#c2f59a"/><stop offset="0.55" stop-color="#3aa02a"/><stop offset="1" stop-color="#1c6b14"/></radialGradient><linearGradient id="xRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9474"/><stop offset="0.6" stop-color="#e0451f"/><stop offset="1" stop-color="#b02a10"/></linearGradient><linearGradient id="xWarn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a0"/><stop offset="1" stop-color="#f2bb12"/></linearGradient><linearGradient id="xTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86e8da"/><stop offset="1" stop-color="#1f9a8f"/></linearGradient><linearGradient id="xPink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb9d1"/><stop offset="0.6" stop-color="#ec5f92"/><stop offset="1" stop-color="#c23a6e"/></linearGradient><linearGradient id="xBrief" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf9558"/><stop offset="1" stop-color="#8f5a2b"/></linearGradient><linearGradient id="xCap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d5d86"/><stop offset="1" stop-color="#1a2238"/></linearGradient><linearGradient id="xBliss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b7be0"/><stop offset="0.55" stop-color="#8cc0f5"/><stop offset="0.56" stop-color="#62b02e"/><stop offset="1" stop-color="#3e8a1f"/></linearGradient><linearGradient id="xBsod" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f48c9"/><stop offset="1" stop-color="#0a2a9a"/></linearGradient><linearGradient id="xLogoR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7b4d"/><stop offset="1" stop-color="#d8341a"/></linearGradient><linearGradient id="xLogoG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ee05c"/><stop offset="1" stop-color="#2f9a22"/></linearGradient><linearGradient id="xLogoB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ea8ff"/><stop offset="1" stop-color="#1a56d6"/></linearGradient><linearGradient id="xLogoY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#f2a812"/></linearGradient></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="dgFur" cx=".42" cy=".32" r=".75"><stop offset="0" stop-color="#fbbf72"/><stop offset=".55" stop-color="#e9853a"/><stop offset="1" stop-color="#b9581c"/></radialGradient><radialGradient id="dgCream" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#f1dcc0"/></radialGradient><radialGradient id="dgNose" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#5a4a44"/><stop offset="1" stop-color="#120d0b"/></radialGradient><linearGradient id="dgBand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8ff0"/><stop offset="1" stop-color="#1f4fb0"/></linearGradient><linearGradient id="xPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3e9f2"/></linearGradient><linearGradient id="xFold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset="0.6" stop-color="#f6cf5a"/><stop offset="1" stop-color="#e6ad35"/></linearGradient><linearGradient id="xFoldBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c55a"/><stop offset="1" stop-color="#cf9628"/></linearGradient><linearGradient id="xGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f9fb"/><stop offset="1" stop-color="#bcd1dc"/></linearGradient><linearGradient id="xGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ad35a"/><stop offset="1" stop-color="#2e8f22"/></linearGradient><linearGradient id="xGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset="0.55" stop-color="#f2c03a"/><stop offset="1" stop-color="#c88d12"/></linearGradient><linearGradient id="xWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a2a"/><stop offset="1" stop-color="#5a3a17"/></linearGradient><linearGradient id="xTitle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d8bff"/><stop offset="0.5" stop-color="#0a55e0"/><stop offset="1" stop-color="#0a3fb0"/></linearGradient><linearGradient id="xMon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f8fa"/><stop offset="1" stop-color="#b5bcc7"/></linearGradient><linearGradient id="xEnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d8e1ed"/></linearGradient><radialGradient id="xBlueBall" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#9cccff"/><stop offset="0.55" stop-color="#2a6fe0"/><stop offset="1" stop-color="#0b3b9e"/></radialGradient><radialGradient id="xGreenBall" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#c2f59a"/><stop offset="0.55" stop-color="#3aa02a"/><stop offset="1" stop-color="#1c6b14"/></radialGradient><linearGradient id="xRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9474"/><stop offset="0.6" stop-color="#e0451f"/><stop offset="1" stop-color="#b02a10"/></linearGradient><linearGradient id="xWarn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a0"/><stop offset="1" stop-color="#f2bb12"/></linearGradient><linearGradient id="xTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86e8da"/><stop offset="1" stop-color="#1f9a8f"/></linearGradient><linearGradient id="xPink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb9d1"/><stop offset="0.6" stop-color="#ec5f92"/><stop offset="1" stop-color="#c23a6e"/></linearGradient><linearGradient id="xBrief" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf9558"/><stop offset="1" stop-color="#8f5a2b"/></linearGradient><linearGradient id="xCap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d5d86"/><stop offset="1" stop-color="#1a2238"/></linearGradient><linearGradient id="xBliss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b7be0"/><stop offset="0.55" stop-color="#8cc0f5"/><stop offset="0.56" stop-color="#62b02e"/><stop offset="1" stop-color="#3e8a1f"/></linearGradient><linearGradient id="xBsod" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f48c9"/><stop offset="1" stop-color="#0a2a9a"/></linearGradient><linearGradient id="xLogoR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7b4d"/><stop offset="1" stop-color="#d8341a"/></linearGradient><linearGradient id="xLogoG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ee05c"/><stop offset="1" stop-color="#2f9a22"/></linearGradient><linearGradient id="xLogoB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ea8ff"/><stop offset="1" stop-color="#1a56d6"/></linearGradient><linearGradient id="xLogoY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#f2a812"/></linearGradient></defs></svg>
 <div class="desktop" id="desk">
   <div class="wallmark" aria-hidden="true"><b>Brynn Park</b><span>Technical Support Engineer</span><span>Seoul · open to remote roles</span></div>
   <nav class="icons" id="icons" aria-label="Desktop"></nav>
@@ -516,9 +600,9 @@ const ME = {
   roles: ["TSE", "SRE", "Platform Engineer", "FDE"],
   location: "Seoul, KST (UTC+9)",
   email: 'brynnparkjustdoit@gmail.com',
-  linkedin: '<a href="https://www.linkedin.com/in/bohyeonpark-3a79611b6" target="_blank" rel="noopener">linkedin.com/in/bohyeonpark-3a79611b6</a>',
-  blog: '<a href="https://tech.brynnpark.xyz" target="_blank" rel="noopener">tech.brynnpark.xyz</a>',
-  portfolio: '<a href="https://brynnpark.xyz" target="_blank" rel="noopener">brynnpark.xyz</a>',
+  linkedin: '<a href="https://www.linkedin.com/in/brynnpark/" target="_blank" rel="noopener">linkedin.com/in/brynnpark</a>',
+  blog: '<a href="https://tech.brynnpark.monster" target="_blank" rel="noopener">tech.brynnpark.monster</a>',
+  portfolio: '<a href="https://brynnpark.monster" target="_blank" rel="noopener">brynnpark.monster</a>',
 };
 
 // Every achievement, in display order. cat drives the icon + column.
@@ -646,7 +730,7 @@ const SVG = {
   msn:'<svg viewBox="0 0 32 32"><circle cx="11" cy="9" r="4.5" fill="url(#xGreenBall)" stroke="#1c6b14"/><path d="M3 24c0-6 4-9 8-9s8 3 8 9z" fill="url(#xGreenBall)" stroke="#1c6b14"/><circle cx="22" cy="12" r="4" fill="url(#xBlueBall)" stroke="#0b3b9e"/><path d="M15 27c0-5 3-8 7-8s7 3 7 8z" fill="url(#xBlueBall)" stroke="#0b3b9e"/></svg>',
   cards:'<svg viewBox="0 0 32 32"><rect x="4" y="5" width="16" height="22" rx="2" fill="#fff" stroke="#333" transform="rotate(-8 12 16)"/><rect x="11" y="5" width="16" height="22" rx="2" fill="#fff" stroke="#333"/><path d="M19 22l-5-5.5a3 3 0 0 1 5-3 3 3 0 0 1 5 3z" fill="#c0211c"/></svg>',
   paint:'<svg viewBox="0 0 32 32"><path d="M16 4C8 4 3 10 3 16c0 6 5 12 11 12 3 0 3-3 2-5s0-4 3-4h4c4 0 6-2 6-5C29 9 23 4 16 4z" fill="url(#xPaper)" stroke="#7f8ea6"/><circle cx="10" cy="14" r="2.4" fill="#c0211c"/><circle cx="15" cy="9.5" r="2.4" fill="#f5d90a"/><circle cx="21.5" cy="11" r="2.4" fill="#2f8a4c"/><circle cx="9.5" cy="20.5" r="2.4" fill="#0a55d9"/></svg>',
-  clippy:'<svg viewBox="0 0 80 100"><ellipse cx="40" cy="97" rx="31" ry="3" fill="#000" opacity=".14"/><path class="dog-tail" d="M58 89q10 2 17-2" fill="none" stroke="#e7a31a" stroke-width="3.4" stroke-linecap="round"/><path d="M24 60c-7 12-9 25-5 34h40c3-9 1-23-7-34z" fill="#f0aa17"/><ellipse cx="51" cy="83" rx="14" ry="13" fill="#e69c10"/><ellipse cx="47" cy="78" rx="7" ry="6" fill="#f7bd35" opacity=".75"/><ellipse cx="60" cy="93" rx="7" ry="3.4" fill="#f3b324" stroke="#c07f0c" stroke-width=".6"/><ellipse cx="34" cy="72" rx="6.5" ry="10" fill="#fbe7a8"/><rect x="24" y="66" width="9" height="26" rx="4.5" fill="#f5b522" stroke="#c07f0c" stroke-width=".6"/><rect x="36" y="68" width="9" height="25" rx="4.5" fill="#f8be3a" stroke="#c07f0c" stroke-width=".6"/><ellipse cx="28.5" cy="93.5" rx="8" ry="3.8" fill="#fbd568" stroke="#c07f0c" stroke-width=".7"/><ellipse cx="40.5" cy="94" rx="8" ry="3.8" fill="#fbd568" stroke="#c07f0c" stroke-width=".7"/><path d="M25 93.5v1.6M29 93.5v2M32 93.5v1.6M37 94v1.6M41 94v2M44.5 94v1.6" stroke="#c07f0c" stroke-width=".6"/><path d="M20 22C8 14 2 28 6 42c5 2 11-2 14-11z" fill="#e59a10" stroke="#b8730a" stroke-width=".7" stroke-linejoin="round"/><path d="M55 20c11-4 22 4 21 21 0 7-4 9-7 7-6-3-12-14-14-28z" fill="#e59a10" stroke="#b8730a" stroke-width=".7" stroke-linejoin="round"/><ellipse cx="38" cy="33" rx="21" ry="18.5" fill="#f6b61f" stroke="#c07f0c" stroke-width=".7" transform="rotate(-5 38 33)"/><ellipse cx="40" cy="20" rx="9" ry="3.5" fill="#fcd25c" opacity=".7"/><ellipse cx="34" cy="43" rx="13" ry="9" fill="#fbd568"/><g class="dog-eyes"><ellipse cx="29" cy="29" rx="5" ry="4.4" fill="#fff" stroke="#8a5410" stroke-width=".7"/><ellipse cx="46" cy="28" rx="5" ry="4.4" fill="#fff" stroke="#8a5410" stroke-width=".7"/><circle cx="29.6" cy="30" r="2.6" fill="#2a1708"/><circle cx="46.6" cy="29" r="2.6" fill="#2a1708"/><path d="M23.6 29a5.4 4.8 0 0 1 10.8 0z" fill="#f1a919" stroke="#8a5410" stroke-width=".8"/><path d="M40.6 28a5.4 4.8 0 0 1 10.8 0z" fill="#f1a919" stroke="#8a5410" stroke-width=".8"/></g><ellipse cx="33" cy="38" rx="7" ry="4.8" fill="#17120f"/><ellipse cx="30.8" cy="36.4" rx="2.4" ry="1.2" fill="#fff" opacity=".5"/><path d="M33 42.5v2.5M25 46q8 5 17-1" fill="none" stroke="#6b3a0c" stroke-width="1.2" stroke-linecap="round"/><path d="M28 47q3 4 6 0z" fill="#ee8a8a"/><path d="M22 55q15 9 31 0l-1 6q-15 7-29 1z" fill="#d62b25" stroke="#8e1c15" stroke-width=".6"/><circle cx="30" cy="65" r="2.4" fill="#fff" stroke="#c9c2b0" stroke-width=".5"/></svg>',
+  clippy:'<svg viewBox="0 0 80 100"><ellipse cx="40" cy="97" rx="27" ry="3" fill="#000" opacity=".16"/><path class="dog-tail" d="M55 82c11 0 17-9 12-16-4-5-12-2-10 4" fill="none" stroke="#e07a2e" stroke-width="6.5" stroke-linecap="round"/><path d="M62 70.5c-1.6-1.8-1-4 1.5-4" fill="none" stroke="#fff6e6" stroke-width="3" stroke-linecap="round"/><path d="M22 94c-3-17 3-35 18-35s21 18 18 35z" fill="url(#dgFur)" stroke="#9a4a16" stroke-width=".7"/><ellipse cx="24.5" cy="87" rx="7" ry="8.5" fill="url(#dgFur)" stroke="#9a4a16" stroke-width=".6"/><ellipse cx="55.5" cy="87" rx="7" ry="8.5" fill="url(#dgFur)" stroke="#9a4a16" stroke-width=".6"/><path d="M30.5 94c-2-13 1-25 9.5-25s11.5 12 9.5 25z" fill="url(#dgCream)"/><ellipse cx="33" cy="94.6" rx="6.2" ry="3.6" fill="url(#dgCream)" stroke="#c9a27a" stroke-width=".7"/><ellipse cx="47" cy="94.6" rx="6.2" ry="3.6" fill="url(#dgCream)" stroke="#c9a27a" stroke-width=".7"/><path d="M31 94.2v1.6M34.5 94.2v1.6M45.5 94.2v1.6M49 94.2v1.6" stroke="#c9a27a" stroke-width=".7" stroke-linecap="round"/><path d="M20.5 29L18.5 8.5c.2-2.6 2.4-3.4 4.4-1.8L37 19.5z" fill="url(#dgFur)" stroke="#9a4a16" stroke-width=".7" stroke-linejoin="round"/><path d="M59.5 29L61.5 8.5c-.2-2.6-2.4-3.4-4.4-1.8L43 19.5z" fill="url(#dgFur)" stroke="#9a4a16" stroke-width=".7" stroke-linejoin="round"/><path d="M23.3 24.5l-1.2-12.2 9.4 8.4z" fill="#f8c6a6"/><path d="M56.7 24.5l1.2-12.2-9.4 8.4z" fill="#f8c6a6"/><ellipse cx="40" cy="36" rx="22.5" ry="20" fill="url(#dgFur)" stroke="#9a4a16" stroke-width=".7"/><path d="M23.5 39c1.5 10.5 8 16.5 16.5 16.5S55 49.5 56.5 39c-4 3.4-9.6 3.4-12.5.2-2.2-2.4-5.8-2.4-8 0-2.9 3.2-8.5 3.2-12.5-.2z" fill="url(#dgCream)"/><ellipse cx="31" cy="26.5" rx="2.6" ry="1.5" fill="#fff3df"/><ellipse cx="49" cy="26.5" rx="2.6" ry="1.5" fill="#fff3df"/><g class="dog-eyes"><ellipse cx="31" cy="33.5" rx="4.3" ry="4.9" fill="#2a160a"/><ellipse cx="49" cy="33.5" rx="4.3" ry="4.9" fill="#2a160a"/><circle cx="32.7" cy="31.6" r="1.7" fill="#fff"/><circle cx="50.7" cy="31.6" r="1.7" fill="#fff"/><circle cx="29.8" cy="35.8" r=".8" fill="#fff" opacity=".85"/><circle cx="47.8" cy="35.8" r=".8" fill="#fff" opacity=".85"/></g><ellipse cx="24.5" cy="42" rx="3.6" ry="2.1" fill="#ff8a8a" opacity=".45"/><ellipse cx="55.5" cy="42" rx="3.6" ry="2.1" fill="#ff8a8a" opacity=".45"/><ellipse cx="40" cy="41.8" rx="3.9" ry="2.9" fill="url(#dgNose)"/><ellipse cx="38.9" cy="40.8" rx="1.3" ry=".7" fill="#fff" opacity=".6"/><path d="M40 44.6v1.8M36 47q4 3.2 4-.6 0 3.8 4 .6" fill="none" stroke="#5a2e12" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M38.6 48q1.4 3.4 2.8 0z" fill="#ff7a8a"/><path d="M23.5 56q16.5 7.5 33 0l-2.6 4.6q-13.9 6.4-27.8 0z" fill="url(#dgBand)" stroke="#173a85" stroke-width=".6"/><path d="M33 61.6l7 10.4 7-10.4q-7 2.4-14 0z" fill="url(#dgBand)" stroke="#173a85" stroke-width=".6" stroke-linejoin="round"/><circle cx="37.5" cy="64.5" r=".9" fill="#fff" opacity=".85"/><circle cx="42.5" cy="64.5" r=".9" fill="#fff" opacity=".85"/><circle cx="40" cy="68.2" r=".9" fill="#fff" opacity=".85"/><circle cx="29" cy="60.2" r=".8" fill="#fff" opacity=".8"/><circle cx="51" cy="60.2" r=".8" fill="#fff" opacity=".8"/></svg>',
   calc:'<svg viewBox="0 0 32 32"><rect x="6" y="3" width="20" height="26" rx="2" fill="url(#xMon)" stroke="#6b7480"/><rect x="9" y="6" width="14" height="6" fill="#cfe6cf" stroke="#6b7480" stroke-width=".6"/><g fill="#4d5d86"><rect x="9" y="15" width="4" height="3"/><rect x="14" y="15" width="4" height="3"/><rect x="19" y="15" width="4" height="3"/><rect x="9" y="20" width="4" height="3"/><rect x="14" y="20" width="4" height="3"/><rect x="19" y="20" width="4" height="3" fill="#c0211c"/></g></svg>',
   logo:'<svg viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="8" height="8" rx="1.5" fill="url(#xLogoR)"/><rect x="10.5" y="1.5" width="8" height="8" rx="1.5" fill="url(#xLogoG)"/><rect x="1.5" y="10.5" width="8" height="8" rx="1.5" fill="url(#xLogoB)"/><rect x="10.5" y="10.5" width="8" height="8" rx="1.5" fill="url(#xLogoY)"/></svg>',
 };
@@ -782,41 +866,379 @@ function rDisplay(){
   <div class="btnrow" style="justify-content:flex-end"><button class="btn out" data-act="skin-ok">OK</button><button class="btn out" data-act="skin-apply">Apply</button></div>`;
 }
 
-const TERM_HELP = `commands:
-  whoami         who is this
-  ls             list achievements
-  open <id>      open one (e.g. open briefdog)
-  skills         running processes
-  postmortem     read incident INC-001
-  theme <98|xp>  switch the desktop style
-  contact        how to reach me
-  uptime         career uptime
-  clear          clear screen`;
-function termRun(cmd){
-  const [c, ...a] = cmd.trim().split(/\s+/);
-  switch((c||"").toLowerCase()){
-    case "": return "";
-    case "help": return TERM_HELP;
-    case "whoami": return `${ME.name}: ${ME.headline.replace(/<[^>]+>/g,"")}\ntarget: remote ${ME.roles.join(" / ")}`;
-    case "ls": return ITEMS.map(i => `${i.id.padEnd(12)} ${i.cat.padEnd(14)} ${i.name}`).join("\n");
-    case "open": { const id = a[0]; if (itemIndex(id) >= 0){ openItem(id); return `opening ${id}…`; } return `open: no such item '${a[0]||""}'. try 'ls'`; }
-    case "skills": return SKILLS.map(([n]) => `[RUNNING] ${n}`).join("\n");
-    case "theme": if (a[0] === "xp" || a[0] === "98") { setSkin(a[0]); return `theme set to ${a[0]}`; } return "usage: theme 98 | theme xp";
-    case "postmortem": case "bsod": showBsod(); return "loading incident INC-001…";
-    case "contact": openApp("contact"); return "email:    brynnparkjustdoit@gmail.com\nlinkedin: linkedin.com/in/bohyeonpark-3a79611b6\nblog:     tech.brynnpark.xyz\nopening contact…";
-    case "uptime": return "up since first 'hello world'. zero unplanned outages of curiosity.";
-    case "sudo": return a.join(" ") === "hire brynn" ? "[sudo] permission granted. opening contact…" + (openApp("contact"), "") : "nice try. (hint: sudo hire brynn)";
-    case "rm": return "rm: refusing to delete achievements.";
-    case "exit": closeWin("terminal"); return "";
-    default: return `${c}: command not found. type 'help'`;
-  }
+/* ---------- terminal: a small shell over the portfolio ----------
+   Add a command with cmd(["name","alias"], "one-line help", "usage", (args, io) => { ... }).
+   io.out(text) prints plain text, io.live() gives a line you can rewrite,
+   io.sleep(ms) waits (and stops on Ctrl+C), io.stopped tells you Ctrl+C was pressed. */
+const T_ROOT = "C:\\BRYNN";
+const T_DIRS = [["Projects","Project"],["Experience","Experience"],["Certifications","Certification"],["Education","Education"],["Study","Study"]];
+const tTxt = h => plain(String(h || "")).replace(/\s+\n/g, "\n").trim();
+function tItemFile(i){
+  const L = [i.name, "=".repeat(i.name.length), `${i.cat} · ${i.year}`, "", tTxt(i.one)];
+  if (i.problem) L.push("", "PROBLEM", tTxt(i.problem));
+  if (i.built?.length) L.push("", "WHAT I DID", ...i.built.map(b => "  - " + tTxt(b)));
+  if (i.impact) L.push("", "IMPACT", tTxt(i.impact));
+  if (i.stack?.length) L.push("", "STACK", "  " + i.stack.join(", "));
+  if (i.learned) L.push("", "LEARNED", tTxt(i.learned));
+  L.push("", `(open it: start ${i.id}.txt)`);
+  return L.join("\n");
 }
-function rTerm(){
-  return `<div class="term" id="termbox"><pre>BrynnOS 98 [Version 4.0.2026]
-(c) ${ME.name}. All rights reserved.
+function tFs(){
+  const root = { dir:true, kids:{} };
+  root.kids["README.txt"] = { text:() => `${ME.name}\n${tTxt(ME.headline)}\n\nTarget roles: ${ME.roles.join(" / ")}\nLocation:     ${ME.location}\n\nTry: dir, cd Projects, type briefdog.txt, kubectl get pods, tail -f brynn.log`, open:"readme" };
+  root.kids["contact.txt"] = { text:() => `email:     ${ME.email}\nlinkedin:  ${tTxt(ME.linkedin)}\nblog:      ${tTxt(ME.blog)}\nportfolio: ${tTxt(ME.portfolio)}`, open:"contact" };
+  root.kids["skills.txt"] = { text:() => SKILLS.map(([n,d]) => `${n.padEnd(20)} ${d}`).join("\n"), open:"skills" };
+  root.kids["resume.txt"] = { text:() => resumeText(), open:"resume" };
+  root.kids["brynn.log"] = { text:() => tLog().slice(-10).join("\n") + "\n\n(follow it live: tail -f brynn.log)" };
+  T_DIRS.forEach(([d, cat]) => {
+    const kids = {}; ITEMS.filter(i => i.cat === cat).forEach(i => { kids[i.id + ".txt"] = { text:() => tItemFile(i), item:i.id }; });
+    if (Object.keys(kids).length) root.kids[d] = { dir:true, kids };
+  });
+  return root;
+}
+let T_FS = null; const tfs = () => (T_FS ||= tFs());
+const tPath = cwd => T_ROOT + cwd.map(s => "\\" + s).join("");
+function tResolve(cwd, p){
+  let parts = [...cwd], s = String(p || "").replace(/\//g, "\\");
+  if (/^~|^c:\\?(brynn)?/i.test(s) || s.startsWith("\\")) { parts = []; s = s.replace(/^~\\?|^c:\\?(brynn\\?)?|^\\/i, ""); }
+  for (const seg of s.split("\\")) {
+    if (!seg || seg === ".") continue;
+    if (seg === "..") { parts.pop(); continue; }
+    const node = tNode(parts); if (!node?.dir) return null;
+    const key = Object.keys(node.kids).find(k => k.toLowerCase() === seg.toLowerCase() || k.toLowerCase() === seg.toLowerCase() + ".txt");
+    if (!key) return null; parts.push(key);
+  }
+  return parts;
+}
+const tNode = parts => parts.reduce((n, k) => n?.kids?.[k], tfs());
+function tLog(){
+  const t = ["INFO","INFO","WARN","INFO","DEBUG"], out = [];
+  ITEMS.map((i, k) => [(String(i.year).match(/\d{4}/) || ["----"])[0], i, k]).sort((x, y) => x[0].localeCompare(y[0]))
+    .forEach(([y, i, k]) => out.push(`[${y}] ${t[k % t.length].padEnd(5)} [${i.cat.toLowerCase()}] ${i.name}: ${tTxt(i.one)}`));
+  return out;
+}
+const T_LIVE_LOG = [
+  ["INFO","ticket","new P2 ticket assigned: agent not reporting from EKS node"],["DEBUG","triage","checking DD_API_KEY, site, and cluster-agent logs"],
+  ["WARN","sla","first-response SLA in 00:14:59 · replying now"],["INFO","repro","reproduced in minikube lab · root cause: missing RBAC on node/proxy"],
+  ["INFO","ticket","fix confirmed by customer · status: solved"],["INFO","docs","wrote KB article so the next engineer saves 30 min"],
+  ["DEBUG","coffee","refill complete"],["INFO","tooling","BriefDog flagged 3 tickets close to SLA breach"],
+  ["WARN","curiosity","new technology detected · learning in progress"],["INFO","incident","INC-001 resolved · blameless postmortem published"],
+];
+const T_FORTUNE = [
+  "It's always DNS. Except when it's the cache in front of the DNS.",
+  "Read the error message. Then read it again, slowly.",
+  "A good repro is worth a thousand screenshots.",
+  "The customer's 'nothing changed' usually means 'nothing I changed'.",
+  "Root cause before workaround. Workaround before sleep.",
+  "Logs tell you what happened. Metrics tell you when. Traces tell you where.",
+  "Write the runbook you wish you had at 3 a.m.",
+  "If it isn't monitored, it isn't in production. It's in hope.",
+];
+const T_DOG = [
+  "        \\",
+  "         \\   __",
+  "          (___()'`;",
+  "          /,    /`",
+  "          \\\\\"--\\\\",
+];
+const T_CMDS = {};
+function cmd(names, help, usage, run, group = "general"){ const c = { name:names[0], names, help, usage, run, group }; names.forEach(n => T_CMDS[n] = c); }
+const tPad = (s, n) => String(s).padEnd(n);
+const tPods = () => SKILLS.map(([n], k) => {
+  const base = n.replace(/\.[a-z]+$/, "").replace(/[^a-z0-9]+/g, "-");
+  const hash = (n.split("").reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7)).toString(36).slice(0, 5);
+  return { name:`${base}-7d9f-${hash}`, skill:n, age:`${(k % 4) + 1}y${(k * 37) % 300 + 20}d`, restarts:k === 8 ? 0 : (k * 3) % 5 };
+});
 
-type 'help' to start.
-</pre><div id="termout"></div><form id="termform" autocomplete="off"><span class="p">C:\\BRYNN&gt; </span><input id="termin" aria-label="Terminal command" spellcheck="false"></form></div>`;
+/* general */
+cmd(["help","?"], "list commands, or explain one", "help [command]", (a, io) => {
+  if (a[0]) { const c = T_CMDS[a[0].toLowerCase()]; if (!c) return io.out(`help: no such command '${a[0]}'`);
+    return io.out(`${c.names.join(", ")}\n  ${c.help}\n  usage: ${c.usage}`); }
+  const groups = {}; Object.values(T_CMDS).forEach(c => { if (c.name === c.names[0] && !groups[c.group]?.includes(c)) (groups[c.group] ||= []).push(c); });
+  const order = ["general","files","ops","data","fun"], titles = { general:"GENERAL", files:"FILES", ops:"OPS & NETWORK", data:"GUESTBOOK (live)", fun:"FUN" };
+  io.out(order.filter(g => groups[g]).map(g => titles[g] + "\n" + groups[g].map(c => `  ${tPad(c.names.join(", "), 27)} ${c.help}`).join("\n")).join("\n\n")
+    + "\n\nkeys: ↑/↓ history · Tab autocomplete · Ctrl+C stop · Ctrl+L clear · help <cmd> for details");
+});
+cmd(["man"], "manual page for a command", "man <command>", (a, io) => T_CMDS.help.run(a.length ? a : ["man"], io));
+cmd(["clear","cls"], "clear the screen", "clear", (a, io) => io.clear());
+cmd(["history"], "show command history", "history  (!! repeats the last one)", (a, io) => io.out(io.hist.map((h, k) => `${String(k + 1).padStart(4)}  ${h}`).join("\n") || "(empty)"));
+cmd(["echo"], "print text", "echo <text>", (a, io) => io.out(a.join(" ")));
+cmd(["whoami"], "who is this", "whoami", (a, io) => io.out(`${ME.name}: ${tTxt(ME.headline)}\ntarget: remote ${ME.roles.join(" / ")}`));
+cmd(["hostname"], "machine name", "hostname", (a, io) => io.out("brynnpark.monster"));
+cmd(["ver"], "OS version", "ver", (a, io) => io.out("BrynnOS XP [Version 4.0.2026]"));
+cmd(["date"], "today's date", "date", (a, io) => io.out(new Date().toDateString()));
+cmd(["time"], "current time (Seoul and SF)", "time", (a, io) => { const d = new Date(), f = tz => d.toLocaleTimeString("en-US", { timeZone:tz });
+  io.out(`local  ${d.toLocaleTimeString()}\nSeoul  ${f("Asia/Seoul")}\nSF     ${f("America/Los_Angeles")}`); });
+cmd(["uptime"], "career uptime", "uptime", (a, io) => { const y = ((Date.now() - new Date("2020-02-01")) / (365.25 * 864e5)).toFixed(1);
+  io.out(`up ${y} years, load average: curious, curious, curious\nzero unplanned outages of curiosity.`); });
+cmd(["theme"], "switch the desktop style", "theme 98 | theme xp", (a, io) => { if (a[0] === "xp" || a[0] === "98") { setSkin(a[0]); io.out(`theme set to ${a[0]}`); } else io.out("usage: theme 98 | theme xp"); });
+cmd(["contact"], "how to reach me", "contact", (a, io) => { io.out(tfs().kids["contact.txt"].text() + "\nopening contact…"); openApp("contact"); });
+cmd(["postmortem","bsod"], "read incident INC-001", "postmortem", (a, io) => { io.out("loading incident INC-001…"); showBsod(); });
+cmd(["exit"], "close the terminal", "exit", () => closeWin("terminal"));
+cmd(["shutdown"], "shut down BrynnOS", "shutdown", (a, io) => { io.out("Shutting down…"); setTimeout(() => { $("#shutdown").hidden = false; }, 600); });
+
+/* files */
+cmd(["pwd"], "print the current folder", "pwd", (a, io) => io.out(tPath(io.cwd)), "files");
+cmd(["cd","chdir"], "change folder", "cd <folder> | cd .. | cd \\", (a, io) => {
+  if (!a[0]) return io.out(tPath(io.cwd));
+  const p = tResolve(io.cwd, a.join(" ")); if (!p || !tNode(p)?.dir) return io.out("The system cannot find the path specified.");
+  io.setCwd(p);
+}, "files");
+cmd(["dir","ls","ll"], "list files", "dir [folder]", (a, io) => {
+  const arg = a.filter(x => !x.startsWith("-") && !x.startsWith("/")).join(" ");
+  const p = arg ? tResolve(io.cwd, arg) : io.cwd, n = p && tNode(p);
+  if (!n) return io.out("File Not Found");
+  if (!n.dir) return io.out(p[p.length - 1]);
+  const ks = Object.keys(n.kids).sort((x, y) => (n.kids[y].dir ? 1 : 0) - (n.kids[x].dir ? 1 : 0) || x.localeCompare(y));
+  const rows = ks.map(k => { const c = n.kids[k]; return c.dir ? `12/10/2026  09:00 AM    <DIR>          ${k}` : `12/10/2026  09:00 AM    ${String(c.text().length).padStart(14)} ${k}`; });
+  const files = ks.filter(k => !n.kids[k].dir).length;
+  io.out(` Directory of ${tPath(p)}\n\n${rows.join("\n")}\n${String(files).padStart(16)} File(s)\n${String(ks.length - files).padStart(16)} Dir(s)`);
+}, "files");
+cmd(["tree"], "show the folder tree", "tree", (a, io) => {
+  const lines = [tPath(io.cwd)], walk = (n, pre) => { const ks = Object.keys(n.kids); ks.forEach((k, j) => { const last = j === ks.length - 1;
+    lines.push(pre + (last ? "└── " : "├── ") + k); if (n.kids[k].dir) walk(n.kids[k], pre + (last ? "    " : "│   ")); }); };
+  walk(tNode(io.cwd), ""); io.out(lines.join("\n"));
+}, "files");
+cmd(["type","cat","more","less"], "print a file", "type <file>", (a, io) => {
+  if (!a[0]) return io.out("The syntax of the command is incorrect.");
+  const p = tResolve(io.cwd, a.join(" ")), n = p && tNode(p);
+  if (!n) { const id = a[0].replace(/\.txt$/i, ""); if (itemIndex(id) >= 0) return io.out(tItemFile(ITEMS[itemIndex(id)])); return io.out("The system cannot find the file specified."); }
+  if (n.dir) return io.out("Access is denied. (that's a folder: try 'cd " + a.join(" ") + "')");
+  io.out(n.text());
+}, "files");
+cmd(["find","grep","findstr","search"], "search every file", "find <text>", (a, io) => {
+  const q = a.filter(x => !x.startsWith("-")).join(" ").replace(/^["']|["']$/g, "").toLowerCase(); if (!q) return io.out("usage: find <text>");
+  const hits = [], walk = (n, parts) => Object.entries(n.kids).forEach(([k, c]) => { const pp = [...parts, k];
+    if (c.dir) return walk(c, pp); c.text().split("\n").forEach(l => { if (l.toLowerCase().includes(q)) hits.push(`${tPath(pp)}: ${l.trim().slice(0, 110)}`); }); });
+  walk(tfs(), []); io.out(hits.length ? hits.slice(0, 40).join("\n") + (hits.length > 40 ? `\n… ${hits.length - 40} more` : "") : `no matches for '${q}'`);
+}, "files");
+cmd(["start","open"], "open a file or app in its window", "start <file | item id>", (a, io) => {
+  if (!a[0]) return io.out("usage: start <file>");
+  const p = tResolve(io.cwd, a.join(" ")), n = p && tNode(p), id = a[0].replace(/\.txt$/i, "");
+  if (n?.item) { openItem(n.item); return io.out(`opening ${p[p.length - 1]}…`); }
+  if (n?.open) { openApp(n.open); return io.out(`opening ${p[p.length - 1]}…`); }
+  if (n?.dir) { const m = { Projects:"projects" }[p[p.length - 1]]; if (m) { openApp(m); return io.out("opening folder…"); } return io.out("use 'cd' to open a folder here"); }
+  if (itemIndex(id) >= 0) { openItem(id); return io.out(`opening ${id}…`); }
+  if (APPS[id.toLowerCase()]) { openApp(id.toLowerCase()); return io.out(`starting ${APPS[id.toLowerCase()].label}…`); }
+  io.out(`Windows cannot find '${a.join(" ")}'.`);
+}, "files");
+cmd(["rm","del","rmdir"], "delete files (please don't)", "rm <file>", (a, io) => io.out(/-rf/.test(a.join(" ")) && /(^|\s)\/(\s|$)|\*/.test(a.join(" "))
+  ? "rm: it is dangerous to operate recursively on '/'\nrm: refusing to delete achievements. nice try." : "Access is denied. achievements are append-only."), "files");
+
+/* ops & network */
+cmd(["kubectl","k"], "skills as Kubernetes pods", "kubectl get pods | kubectl describe pod <name> | kubectl logs <name>", (a, io) => {
+  const pods = tPods(), sub = (a[0] || "").toLowerCase(), what = (a[1] || "").toLowerCase();
+  const find = q => pods.find(p => p.name.startsWith(q) || p.skill.startsWith(q));
+  if (sub === "get" && /^(pods?|po)$/.test(what)) return io.out(`${tPad("NAME", 34)}${tPad("READY", 8)}${tPad("STATUS", 10)}${tPad("RESTARTS", 10)}AGE\n` + pods.map(p => `${tPad(p.name, 34)}${tPad("1/1", 8)}${tPad("Running", 10)}${tPad(p.restarts, 10)}${p.age}`).join("\n"));
+  if (sub === "describe" && /^(pods?|po)$/.test(what) && a[2]) { const p = find(a[2].toLowerCase()); if (!p) return io.out(`Error from server (NotFound): pods "${a[2]}" not found`);
+    const s = SKILLS.find(x => x[0] === p.skill); return io.out(`Name:         ${p.name}\nNamespace:    brynn\nStatus:       Running\nImage:        ${p.skill}\nRestarts:     ${p.restarts}\nDescription:  ${s[1]}\nEvents:       <none> (stable, well-monitored)`); }
+  if (sub === "logs" && a[1]) { const p = find(a[1].toLowerCase()); if (!p) return io.out(`error: pod "${a[1]}" not found`); const s = SKILLS.find(x => x[0] === p.skill);
+    return io.out(`[INFO] ${p.skill} started\n[INFO] ${s[1]}\n[INFO] ready to take on your hardest tickets`); }
+  if (sub === "get" && /^(nodes?|no)$/.test(what)) return io.out(`NAME             STATUS   ROLES           AGE   VERSION\nbrynn-seoul-01   Ready    control-plane   ${((Date.now() - new Date("2020-02-01")) / (365.25 * 864e5)).toFixed(0)}y    v4.0.2026`);
+  io.out("usage: kubectl get pods | kubectl get nodes | kubectl describe pod <name> | kubectl logs <name>");
+}, "ops");
+cmd(["tail"], "read the career log (-f to follow live)", "tail [-f] brynn.log", async (a, io) => {
+  const follow = a.includes("-f"), f = a.filter(x => x !== "-f")[0] || "brynn.log";
+  if (!/brynn\.log$/i.test(f)) return io.out(`tail: cannot open '${f}' for reading: No such file`);
+  io.out(tLog().slice(-10).join("\n")); if (!follow) return;
+  io.out("-- following brynn.log · press Ctrl+C to stop --");
+  for (let k = 0; !io.stopped; k++) { await io.sleep(900 + Math.random() * 900); if (io.stopped) break;
+    const [lv, src, msg] = T_LIVE_LOG[k % T_LIVE_LOG.length], d = new Date();
+    io.out(`${d.toISOString().slice(0, 19).replace("T", " ")} ${tPad(lv, 5)} [${src}] ${msg}`); }
+}, "ops");
+cmd(["ps","tasklist"], "running processes (skills)", "ps", (a, io) => io.out(`${tPad("Image Name", 22)}${tPad("PID", 7)}${tPad("Mem Usage", 11)}Status\n${"=".repeat(52)}\n` + SKILLS.map(([n], k) => `${tPad(n, 22)}${tPad(1000 + k * 412, 7)}${tPad(((k * 7919) % 900 + 120) + " K", 11)}Running`).join("\n")), "ops");
+cmd(["skills"], "list skills", "skills", (a, io) => io.out(SKILLS.map(([n]) => `[RUNNING] ${n}`).join("\n")), "ops");
+cmd(["top","htop"], "live process monitor (Ctrl+C to quit)", "top", async (a, io) => {
+  const line = io.live();
+  while (!io.stopped) {
+    const rows = SKILLS.map(([n], k) => [n, Math.max(0.1, (Math.sin(Date.now() / 900 + k) + 1) * (k === 8 ? 40 : 12) + Math.random() * 3)]).sort((x, y) => y[1] - x[1]);
+    const cpu = rows.reduce((s, r) => s + r[1], 0) / rows.length;
+    line(`top - ${new Date().toLocaleTimeString()}  up ${((Date.now() - new Date("2020-02-01")) / (365.25 * 864e5)).toFixed(1)} years,  load: ${cpu.toFixed(2)}\nTasks: ${rows.length} running, 0 sleeping, 0 zombie (all tickets answered)\n\n${tPad("PID", 7)}${tPad("COMMAND", 22)}%CPU\n` + rows.map(([n, c], k) => `${tPad(1000 + k * 412, 7)}${tPad(n, 22)}${c.toFixed(1).padStart(5)}  ${"█".repeat(Math.round(c / 4))}`).join("\n") + "\n\n(press Ctrl+C to quit)");
+    await io.sleep(1000);
+  }
+}, "ops");
+cmd(["ping"], "ping a host", "ping <host>", async (a, io) => {
+  const h = a.find(x => !x.startsWith("-")) || "brynnpark.monster", ip = /brynn/i.test(h) ? "185.199.108.153" : `10.0.${h.length}.${h.charCodeAt(0) % 250}`;
+  io.out(`Pinging ${h} [${ip}] with 32 bytes of data:`); const t = [];
+  for (let k = 0; k < 4 && !io.stopped; k++) { await io.sleep(700); if (io.stopped) break; const ms = Math.round(8 + Math.random() * 30); t.push(ms); io.out(`Reply from ${ip}: bytes=32 time=${ms}ms TTL=56`); }
+  if (t.length) io.out(`\nPing statistics for ${ip}:\n    Packets: Sent = ${t.length}, Received = ${t.length}, Lost = 0 (0% loss)\n    Minimum = ${Math.min(...t)}ms, Maximum = ${Math.max(...t)}ms, Average = ${Math.round(t.reduce((x, y) => x + y) / t.length)}ms`);
+}, "ops");
+cmd(["dig","nslookup"], "DNS lookup", "dig <domain>", (a, io) => {
+  const h = (a.find(x => !x.startsWith("+") && !x.startsWith("-")) || "brynnpark.monster").toLowerCase();
+  const gh = ["185.199.108.153","185.199.109.153","185.199.110.153","185.199.111.153"];
+  if (!/brynnpark\.monster$/.test(h)) return io.out(`;; this terminal only knows its own records.\n;; try: dig brynnpark.monster  (and remember: it's always DNS)`);
+  const www = h.startsWith("www.");
+  io.out(`; <<>> DiG 9.18 <<>> ${h}\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR\n\n;; QUESTION SECTION:\n;${h}.\t\tIN\tA\n\n;; ANSWER SECTION:\n` + (www ? `${h}.\t3600\tIN\tCNAME\tbrynnpark.github.io.\n` : "") + gh.map(ip => `${www ? "brynnpark.github.io" : h}.\t600\tIN\tA\t${ip}`).join("\n") + `\n\n;; Query time: ${Math.round(12 + Math.random() * 20)} msec\n;; (no 'Parked' records were harmed in the making of this answer)`);
+}, "ops");
+cmd(["ipconfig","ifconfig"], "network config", "ipconfig", (a, io) => io.out(`BrynnOS IP Configuration\n\nEthernet adapter Curiosity:\n   Connection-specific DNS Suffix  . : brynnpark.monster\n   IPv4 Address. . . . . . . . . . . : 185.199.108.153\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : your-next-team.local\n   Time Zone . . . . . . . . . . . . : ${ME.location}`), "ops");
+cmd(["systeminfo"], "system information", "systeminfo", (a, io) => io.out(`Host Name:          BRYNNPARK.MONSTER\nOS Name:            BrynnOS XP\nOS Version:         4.0.2026\nRegistered Owner:   ${ME.name}\nLocation:           ${ME.location}\nProcessor(s):       Kubernetes @ 3.2 GHz, Observability co-processor\nInstalled Skills:   ${SKILLS.length}\nRoles Supported:    ${ME.roles.join(", ")}\nHotfix(s):          ${ITEMS.length} achievement(s) installed`), "ops");
+cmd(["neofetch","fastfetch"], "system summary with Rover", "neofetch", (a, io) => {
+  const art = ["     __      _ ", "   o'')}____// ", "    `_/      ) ", "    (_(_/-(_/  ", "               ", "   B R Y N N   "];
+  const info = [`${ME.name.toLowerCase().replace(/\s+/g, "")}@brynnpark.monster`, "-".repeat(28), "OS: BrynnOS XP x86_64", `Host: ${ME.location}`, `Uptime: ${((Date.now() - new Date("2020-02-01")) / (365.25 * 864e5)).toFixed(1)} years`, `Shell: brynnsh 4.0`, `Roles: ${ME.roles.join(", ")}`, `Skills: ${SKILLS.length} running`, `Projects: ${ITEMS.filter(i => i.cat === "Project").length}`, "Theme: Luna / Classic"];
+  io.out(info.map((l, k) => tPad(art[k] || "", 18) + l).join("\n"));
+}, "ops");
+
+/* guestbook (live, via Supabase) */
+cmd(["guestbook","gb"], "read the latest guestbook messages", "guestbook [count]", async (a, io) => {
+  const n = Math.min(Math.max(parseInt(a[0]) || 10, 1), GUESTBOOK.limit);
+  io.out("connecting to guestbook…");
+  try { const r = await gbFetch(`guestbook?select=name,message,created_at&order=created_at.desc&limit=${n}`); if (!r.ok) throw 0;
+    const rows = await r.json(); if (io.stopped) return;
+    if (!rows.length) return io.out("no messages yet. be the first: sign \"hello!\"");
+    rows.reverse().forEach(m => io.out(`[${new Date(m.created_at).toLocaleDateString()}] ${String(m.name || "Guest")}: ${String(m.message || "")}`));
+  } catch (e) { io.out(`guestbook is offline right now. email ${ME.email} instead.`); }
+}, "data");
+cmd(["sign"], "sign the guestbook", "sign \"message\" [--name=Your Name]", async (a, io) => {
+  let name = "", parts = [];
+  a.forEach(x => { const m = x.match(/^--name=(.*)$/); if (m) name = m[1]; else parts.push(x); });
+  const msg = parts.join(" ").replace(/^["']|["']$/g, "").trim();
+  if (!name) { try { name = localStorage.getItem("gb-name") || ""; } catch (e) {} }
+  name = (name.replace(/^["']|["']$/g, "").trim() || "Guest").slice(0, 30);
+  if (!msg) return io.out("usage: sign \"your message\" [--name=Your Name]");
+  if (msg.length > 500) return io.out("sign: message too long (500 characters max)");
+  if (GB_LINK.test(msg)) return io.out("sign: links aren't allowed in the guestbook");
+  let last = 0; try { last = +localStorage.getItem("gb-last") || 0; } catch (e) {}
+  const wait = last + GB_COOLDOWN - Date.now(); if (wait > 0) return io.out(`sign: please wait ${Math.ceil(wait / 1000)}s before posting again`);
+  io.out(`posting as ${name}…`);
+  try { const r = await gbFetch("guestbook", { method:"POST", headers:{ Prefer:"return=minimal" }, body:JSON.stringify({ name, message:msg }) });
+    if (!r.ok) { let m = ""; try { m = (await r.json()).message || ""; } catch (_) {} throw new Error(m); }
+    try { localStorage.setItem("gb-last", String(Date.now())); } catch (e) {}
+    io.out("✔ signed. thanks! (messages are public)");
+  } catch (e) { io.out(/too many/i.test(e.message) ? "sign: guestbook is busy, try again in a minute" : "sign: couldn't post right now, try again later"); }
+}, "data");
+
+/* fun */
+cmd(["sudo"], "superuser do", "sudo <command>", (a, io) => { if (a.join(" ").toLowerCase() === "hire brynn") { io.out("[sudo] permission granted. opening contact…"); openApp("contact"); } else io.out(`${ME.name.split(" ")[0].toLowerCase()} is not in the sudoers file. This incident will be reported.\n(hint: sudo hire brynn)`); }, "fun");
+cmd(["dogsay","cowsay"], "Rover says something", "dogsay [text]", (a, io) => {
+  const t = a.join(" ") || T_FORTUNE[Math.floor(Math.random() * T_FORTUNE.length)], w = [], words = t.split(" "); let cur = "";
+  words.forEach(x => { if ((cur + " " + x).trim().length > 36) { w.push(cur.trim()); cur = x; } else cur += " " + x; }); w.push(cur.trim());
+  const m = Math.max(...w.map(l => l.length));
+  io.out(" " + "_".repeat(m + 2) + "\n" + w.map(l => `< ${tPad(l, m)} >`).join("\n") + "\n " + "-".repeat(m + 2) + "\n" + T_DOG.join("\n"));
+}, "fun");
+cmd(["fortune"], "a support-engineering fortune", "fortune", (a, io) => io.out(T_FORTUNE[Math.floor(Math.random() * T_FORTUNE.length)]), "fun");
+cmd(["matrix"], "follow the white rabbit (Ctrl+C)", "matrix", async (a, io) => {
+  const ch = "01アイウエオカキクケコサシスセソ<>/{}[]#$%", w = 48;
+  for (let k = 0; k < 120 && !io.stopped; k++) { io.out(Array.from({ length:w }, () => Math.random() < .55 ? " " : ch[Math.floor(Math.random() * ch.length)]).join("")); await io.sleep(70); }
+  if (!io.stopped) io.out("\nWake up, recruiter… the Matrix has a great candidate.");
+}, "fun");
+cmd(["hello","hi"], "say hi", "hello", (a, io) => io.out("hi! try 'help', or leave a note with: sign \"hello!\""), "fun");
+
+/* runner */
+const T_STATE = { cwd:[], hist:[], hi:0, job:null };
+try { T_STATE.hist = JSON.parse(localStorage.getItem("term-hist") || "[]").slice(-100); } catch (e) {}
+function tSplit(s){ const out = []; s.replace(/"([^"]*)"|'([^']*)'|(\S+)/g, (m, a, b, c) => { out.push(a ?? b ?? c); return m; }); return out; }
+function rTerm(){
+  return `<div class="term" id="termbox"><pre id="termbanner">BrynnOS XP [Version 4.0.2026]
+(c) ${esc(ME.name)}. All rights reserved.
+
+type 'help' to start · Tab completes · ↑/↓ history · Ctrl+C (or Esc) stops
+</pre><div id="termout"></div><form id="termform" autocomplete="off"><span class="p" id="termps"></span><input id="termin" aria-label="Terminal command" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send"></form><div class="term-hint" id="termhint" aria-live="polite" hidden></div>
+<div class="term-chips" aria-label="Suggested commands">${["help","dir","type README.txt","kubectl get pods","tail -f brynn.log","neofetch","guestbook","Ctrl+C"].map(c => `<button type="button" data-tc="${c}">${c}</button>`).join("")}</div></div>`;
+}
+function wireTerm(){
+  const out = $("#termout"), box = $("#termbox"), inp = $("#termin"), ps = $("#termps"), S = T_STATE;
+  /* a command left running in a closed terminal window must not block this one */
+  if (S.job) { S.job.stopped = true; S.job.wake?.(); S.job = null; }
+  const prompt = () => { ps.textContent = tPath(S.cwd) + "> "; };
+  const scroll = () => { box.scrollTop = box.scrollHeight; };
+  const block = (cmdText) => { const pre = document.createElement("pre"), p = document.createElement("span"); p.className = "p"; p.textContent = tPath(S.cwd) + "> ";
+    pre.append(p, document.createTextNode(cmdText + "\n")); out.appendChild(pre); scroll(); return pre; };
+  const saveHist = () => { try { localStorage.setItem("term-hist", JSON.stringify(S.hist.slice(-100))); } catch (e) {} };
+  async function run(line){
+    let v = line.trim();
+    if (v === "!!") { v = S.hist[S.hist.length - 1] || ""; }
+    const pre = block(v);
+    if (!v) return;
+    if (S.hist[S.hist.length - 1] !== v) { S.hist.push(v); saveHist(); }
+    S.hi = S.hist.length;
+    const [c, ...args] = tSplit(v), def = T_CMDS[(c || "").toLowerCase()];
+    if (!def) { pre.append(`'${c}' is not recognized as an internal or external command.\ntype 'help' to see what's available.\n`); scroll(); return; }
+    const job = { stopped:false, wake:null, box }; S.job = job; inp.disabled = true; box.classList.add("busy"); box.focus({ preventScroll:true });
+    const io = {
+      cwd:S.cwd, hist:S.hist,
+      get stopped(){ return job.stopped || !document.body.contains(box); },
+      out:t => { pre.append(String(t) + "\n"); scroll(); },
+      live:() => { const n = document.createTextNode(""); pre.appendChild(n); return t => { n.textContent = String(t) + "\n"; scroll(); }; },
+      sleep:ms => new Promise(r => { const t = setTimeout(r, ms); job.wake = () => { clearTimeout(t); r(); }; }),
+      clear:() => { out.textContent = ""; $("#termbanner").textContent = ""; },
+      setCwd:p => { S.cwd = p; },
+    };
+    try { await def.run(args, io); } catch (e) { pre.append(`error: ${e.message || e}\n`); }
+    if (!document.body.contains(box)) return;
+    if (job.stopped) pre.append("^C\n");
+    if (S.job === job) S.job = null;
+    inp.disabled = false; box.classList.remove("busy"); prompt(); scroll();
+    if (document.body.contains(inp)) inp.focus();
+  }
+  const stop = () => { if (S.job) { S.job.stopped = true; S.job.wake?.(); } else { block(inp.value + "^C"); inp.value = ""; } };
+  /* Tab completion: one match completes it; several matches complete the shared part,
+     then each further Tab cycles through them. The choices show in a hint line under the
+     prompt (never as a new row), and the hint clears as soon as you type. */
+  const hint = $("#termhint"); let cyc = null;
+  const showHint = (opts, k) => { hint.textContent = ""; opts.forEach((o, j) => { const sp = document.createElement("span"); sp.textContent = o.split("\\").filter(Boolean).pop() + (o.endsWith("\\") ? "\\" : ""); if (j === k) sp.className = "on"; hint.append(sp); }); hint.hidden = false; };
+  const clearHint = () => { cyc = null; hint.hidden = true; hint.textContent = ""; };
+  function complete(){
+    if (cyc) { cyc.k = (cyc.k + 1) % cyc.opts.length; inp.value = cyc.head + cyc.opts[cyc.k]; showHint(cyc.opts, cyc.k); return; }
+    const v = inp.value, toks = v.split(" "), last = toks[toks.length - 1], head = toks.slice(0, -1).join(" ") + (toks.length > 1 ? " " : "");
+    let opts;
+    if (toks.length === 1) opts = [...new Set(Object.keys(T_CMDS))].filter(k => k.startsWith(last.toLowerCase()) && k !== "?").sort();
+    else { const i = last.replace(/\//g, "\\").lastIndexOf("\\"), dirPart = i >= 0 ? last.slice(0, i + 1) : "", base = i >= 0 ? last.slice(i + 1) : last;
+      const p = dirPart ? tResolve(S.cwd, dirPart) : S.cwd, n = p && tNode(p);
+      opts = n?.dir ? Object.keys(n.kids).filter(k => k.toLowerCase().startsWith(base.toLowerCase())).map(k => dirPart + k + (n.kids[k].dir ? "\\" : "")) : []; }
+    if (!opts.length) return;
+    if (opts.length === 1) { inp.value = head + opts[0] + (opts[0].endsWith("\\") ? "" : " "); clearHint(); return; }
+    let pre = opts[0]; opts.forEach(o => { while (!o.toLowerCase().startsWith(pre.toLowerCase())) pre = pre.slice(0, -1); });
+    if (pre.length > last.length) { inp.value = head + pre; showHint(opts, -1); return; }
+    if (hint.hidden) { showHint(opts, -1); return; }            /* first Tab: just show the choices */
+    cyc = { head, opts, k:0 }; inp.value = head + opts[0]; showHint(opts, 0);   /* next Tabs: cycle */
+  }
+  /* Enter is handled here directly (not only through the form), so it works the same in every browser and keyboard layout. */
+  let lastSubmit = 0;
+  const submit = () => {
+    if (Date.now() - lastSubmit < 50) return; lastSubmit = Date.now();
+    clearHint();
+    if (S.job) {
+      if (S.job.box && !document.body.contains(S.job.box)) { S.job.stopped = true; S.job.wake?.(); S.job = null; }
+      else { block(inp.value).append("(a command is still running · press Ctrl+C or Esc to stop it)\n"); scroll(); return; }
+    }
+    const v = inp.value; inp.value = ""; run(v);
+  };
+  let composing = false, enterAfterIme = false;
+  inp.addEventListener("compositionstart", () => { composing = true; });
+  inp.addEventListener("compositionend", () => { composing = false; if (enterAfterIme) { enterAfterIme = false; setTimeout(submit, 0); } });
+  $("#termform").onsubmit = e => { e.preventDefault(); submit(); };
+  inp.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.code === "Enter" || e.code === "NumpadEnter" || e.keyCode === 13) {
+      if (e.isComposing || composing) { enterAfterIme = true; return; }
+      e.preventDefault(); submit(); return;
+    }
+    if (e.isComposing || composing) return;
+    if (e.key === "Tab") { e.preventDefault(); complete(); return; }
+    if (!["Shift","Control","Meta","Alt"].includes(e.key)) clearHint();
+    if (e.key === "ArrowUp") { e.preventDefault(); if (S.hi > 0) { S.hi--; inp.value = S.hist[S.hi] || ""; } }
+    else if (e.key === "ArrowDown") { e.preventDefault(); if (S.hi < S.hist.length) { S.hi++; inp.value = S.hist[S.hi] || ""; } }
+    else if (e.ctrlKey && e.code === "KeyL") { e.preventDefault(); out.textContent = ""; $("#termbanner").textContent = ""; }
+    else if (e.ctrlKey && e.code === "KeyC" && !getSelection().toString()) { e.preventDefault(); stop(); }
+  });
+  /* Ctrl+C (or Cmd+C, Esc, q) stops a running command wherever focus is, as long as the terminal is the active window.
+     e.code is used so it also works with a Korean or other non-Latin keyboard layout. */
+  S.stop = stop;
+  if (!S.keysWired) { S.keysWired = true;
+    document.addEventListener("keydown", e => {
+      const w = wins.terminal; if (!T_STATE.job || !w || w.el.hidden || !(w.el.classList.contains("focus") || w.el.contains(document.activeElement))) return;
+      const copy = (e.ctrlKey || e.metaKey) && e.code === "KeyC";
+      if ((copy && (e.ctrlKey || !getSelection().toString())) || e.key === "Escape" || (e.code === "KeyQ" && !e.ctrlKey && !e.metaKey && !e.altKey)) {
+        e.preventDefault(); e.stopPropagation(); T_STATE.stop?.();
+      }
+    }, true);
+  }
+  box.tabIndex = -1;
+  box.addEventListener("click", e => {
+    const chip = e.target.closest("[data-tc]");
+    if (chip) { const c = chip.dataset.tc; if (c === "Ctrl+C") stop(); else if (!S.job) run(c); return; }
+    if (!getSelection().toString()) (S.job ? box : inp).focus();
+  });
+  S.hi = S.hist.length; prompt();
 }
 
 /* ---------- minesweeper ---------- */
@@ -952,25 +1374,125 @@ function rComputer(){
 }
 
 /* Internet Explorer */
+const IE_HOME = "https://brynnpark.monster";
+const IE_TITLE = "BrynnOS Home";
+/* Favorites. External links open in a new tab (most sites refuse to load inside another page). */
+const IE_LINKS = [
+  { t:"Tech blog", u:"https://tech.brynnpark.monster", d:"Write-ups on observability, Kubernetes and support tooling.", i:"ie" },
+  { t:"LinkedIn", u:"https://www.linkedin.com/in/brynnpark/", d:"Experience and how to reach me.", i:"msn" },
+  { t:"GitHub", u:"https://github.com/BrynnPark", d:"Code for BrynnOS and other side projects.", i:"term" },
+  { t:"Email me", u:"mailto:" + ME.email, d:ME.email, i:"mail" },
+  { t:"Resume", open:"resume", d:"One-page summary of experience and skills.", i:"docCert" },
+  { t:"Projects", open:"projects", d:"Tools and platforms I've built.", i:"folder" },
+  { t:"Guestbook", open:"messenger", d:"Leave a note. Everyone can read it.", i:"msn" },
+];
+const IE_ICO = {
+  back:'<svg viewBox="0 0 14 14"><path d="M8.5 2.5L4 7l4.5 4.5M4.5 7H12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  fwd:'<svg viewBox="0 0 14 14"><path d="M5.5 2.5L10 7l-4.5 4.5M9.5 7H2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  go:'<svg viewBox="0 0 14 14"><path d="M2 5.5h5.5V2.5L12 7l-4.5 4.5V8.5H2z" fill="#3aa53a" stroke="#1f6e1f" stroke-width=".8" stroke-linejoin="round"/></svg>',
+  refresh:'<svg viewBox="0 0 14 14"><path d="M11.3 5.2A4.6 4.6 0 0 0 3 4.3M2.7 8.8A4.6 4.6 0 0 0 11 9.7" fill="none" stroke="#2f9a2f" stroke-width="1.8" stroke-linecap="round"/><path d="M11.8 1.8v3.8H8z" fill="#2f9a2f"/><path d="M2.2 12.2V8.4H6z" fill="#2f9a2f"/></svg>',
+  stop:'<svg viewBox="0 0 14 14"><path d="M3.2 3.2l7.6 7.6M10.8 3.2l-7.6 7.6" stroke="#d2302c" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  search:'<svg viewBox="0 0 14 14"><circle cx="5.8" cy="5.8" r="3.8" fill="#e8f1fc" stroke="#2c5e9e" stroke-width="1.6"/><path d="M8.6 8.6l3.6 3.6" stroke="#2c5e9e" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  globe:'<svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.6" fill="#5aa0e6" stroke="#2c5e9e"/><path d="M1.6 7h10.8M7 1.4c-2.6 3-2.6 8.2 0 11.2M7 1.4c2.6 3 2.6 8.2 0 11.2" fill="none" stroke="#fff" stroke-width=".8"/></svg>',
+  star:'<svg viewBox="0 0 14 14"><path d="M7 1l1.8 3.8 4.1.5-3 2.9.8 4.1L7 10.3 3.3 12.3l.8-4.1-3-2.9 4.1-.5z" fill="#f6c21c" stroke="#b68307" stroke-width=".8" stroke-linejoin="round"/></svg>',
+  home:'<svg viewBox="0 0 14 14"><path d="M1.5 7.2L7 2.2l5.5 5" fill="none" stroke="#2c5e9e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.2 6.4v5.6h7.6V6.4L7 3z" fill="#f0d27a" stroke="#8a6a12" stroke-width=".8"/><rect x="6" y="8.6" width="2" height="3.4" fill="#b5451b"/></svg>',
+  help:'<svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="#2f6fc4"/><path d="M5.2 5.4a1.9 1.9 0 1 1 2.6 1.8c-.6.3-.8.6-.8 1.3" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><circle cx="7" cy="10.4" r=".9" fill="#fff"/></svg>',
+};
 function rIE(){
-  return `<div class="ie"><div class="ie-bar"><b>Address</b><input id="ie-url" value="https://tech.brynnpark.xyz" aria-label="Address" spellcheck="false"><button class="btn out" id="ie-go">Go</button></div>
-  <div class="ie-links"><button class="btn out" data-ie="https://tech.brynnpark.xyz">Blog</button><button class="btn out" data-ie="https://brynnpark.xyz">Portfolio</button><button class="btn out" data-ie="https://www.linkedin.com/in/bohyeonpark-3a79611b6">LinkedIn</button></div>
-  <iframe id="ie-fr" title="Browser" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
-  <div class="ie-note"><span id="ie-status">Ready</span> · Blank page? Many sites refuse to load inside other pages. <a id="ie-ext" target="_blank" rel="noopener">Open in a new tab</a></div></div>`;
+  const projects = ITEMS.filter(i => i.cat === "Project").slice(0, 2);
+  const ext = IE_LINKS.filter(l => l.u && !/^mailto:/.test(l.u));
+  const lnk = l => l.open ? `<button data-open="${l.open}">${SVG[l.i] || ""}<span>${esc(l.t)} <small>· ${esc(l.d)}</small></span></button>`
+    : `<a href="${esc(l.u)}" target="_blank" rel="noopener" data-ie-ext>${SVG[l.i] || ""}<span>${esc(l.t)} ↗ <small>· ${esc(l.d)}</small></span></a>`;
+  return `<div class="ie8">
+  <div class="ie8-nav">
+    <button class="ie8-rnd" id="ie-back" disabled aria-label="Back">${IE_ICO.back}</button><button class="ie8-rnd" id="ie-fwd" disabled aria-label="Forward">${IE_ICO.fwd}</button><span class="ie8-hist" aria-hidden="true">▼</span>
+    <div class="ie8-addr"><span class="ico">${SVG.ie}</span><input id="ie-url" value="${IE_HOME}" aria-label="Address" spellcheck="false" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="ie-sugg"><button class="ie8-dd" id="ie-dd" type="button" aria-label="Show address suggestions">▼</button>
+      <div class="ie8-sugg" id="ie-sugg" role="listbox" hidden></div></div>
+    <button class="ie8-sq" id="ie-go" title="Go to" aria-label="Go">${IE_ICO.go}</button><button class="ie8-sq" id="ie-refresh" title="Refresh" aria-label="Refresh">${IE_ICO.refresh}</button><button class="ie8-sq" id="ie-stop" title="Stop" aria-label="Stop">${IE_ICO.stop}</button>
+    <form class="ie8-search" id="ie-search" role="search"><span class="ico">${IE_ICO.globe}</span><input id="ie-q" placeholder="Web Search" aria-label="Search the web"><button aria-label="Search">${IE_ICO.search}</button></form>
+  </div>
+  <div class="ie8-menu" aria-hidden="true"><span>File</span><span>Edit</span><span>View</span><span>Favorites</span><span>Tools</span><span>Help</span></div>
+  <div class="ie8-bar">
+    <button class="ie8-fav" id="ie-fav" type="button">${IE_ICO.star}Favorites</button>
+    <div class="ie8-tab">${SVG.ie}<span id="ie-tabt">${IE_TITLE}</span></div>
+    <div class="ie8-cmd"><button id="ie-home" type="button" title="Home">${IE_ICO.home}<i>▼</i></button><button type="button" data-open="contact" title="Contact">${SVG.mail}</button><button type="button"><span class="t">Page</span> <i>▼</i></button><button type="button"><span class="t">Safety</span> <i>▼</i></button><button type="button"><span class="t">Tools</span> <i>▼</i></button><button type="button" data-open="readme" title="Help">${IE_ICO.help}<i>▼</i></button></div>
+  </div>
+  <div class="ie8-page" id="ie-page"><div class="ie8-wrap">
+    <nav class="ie8-site"><button id="ie-sitehome">${IE_TITLE}</button><button data-open="projects">Projects</button><button data-open="career">Career</button><button data-open="resume">Resume</button><button data-open="messenger">Guestbook</button></nav>
+    <div class="ie8-main"><div>
+      <div class="ie8-hero"><div class="mono"><div><b>BP</b><small>BrynnOS</small></div></div>
+        <div><h3>Thanks for stopping by.<br>Welcome to BrynnOS.</h3><p>${esc(plain(ME.headline))} Take a few seconds to look around: everything on this desktop opens.</p></div></div>
+      <h4 class="ie8-h">What’s New</h4>
+      <div class="ie8-cols">${projects.map(i => `<div class="ie8-feat"><h5>${esc(i.name)}</h5><div class="row">${SVG[i.icon] || SVG.app || ""}<div><p>${esc(plain(i.one))}</p><button class="ie8-more" data-item="${i.id}">Read how I built ${esc(i.name)}</button></div></div></div>`).join("")}</div>
+      <h4 class="ie8-h" id="ie-favs">Favorites</h4>
+      <div class="ie8-links">${IE_LINKS.map(lnk).join("")}</div>
+      <h4 class="ie8-h">Try the terminal</h4>
+      <p style="margin:0;font-size:12.5px">Open <button class="ie8-more" data-open="terminal">MS-DOS Prompt</button> and type <code>help</code>, <code>kubectl get pods</code> or <code>tail -f brynn.log</code>.</p>
+    </div>
+    <aside class="ie8-side">
+      <section><h6>Take a tour of BrynnOS</h6><span class="art">${SVG.readme || ""}</span><div class="body"><button class="ie8-tour" data-open="readme">Take the tour</button></div></section>
+      <section><h6>Get in touch</h6><span class="art">${SVG.mail || ""}</span><div class="body"><button data-open="contact">Hiring for a remote TSE, SRE or platform role? Say hi ›</button></div></section>
+      <section><h6>Find me online</h6><span class="art">${SVG.ie || ""}</span><div class="body">${ext.map(l => `<a href="${esc(l.u)}" target="_blank" rel="noopener" data-ie-ext>${esc(l.t)} ›</a>`).join("")}</div></section>
+      <section><h6>What else is new?</h6><span class="art">${SVG.msn || ""}</span><div class="body"><button data-open="messenger">Sign the guestbook ›</button></div></section>
+    </aside></div>
+  </div></div>
+  <div class="ie8-status"><span id="ie-status">Done</span><span class="ie8-prog" id="ie-prog" hidden><i><b></b></i></span><span class="ie8-zone">${IE_ICO.globe}Internet</span><span class="ie8-zoom">🔍 100%</span></div>
+</div>`;
 }
+/* open in a new tab the way a normal link does (window.open with noopener can't report pop-up blocking reliably) */
+const ieOpen = href => { const a = document.createElement("a"); a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; document.body.appendChild(a); a.click(); a.remove(); };
 function wireIE(el){
-  const url=el.querySelector("#ie-url"), fr=el.querySelector("#ie-fr"), ext=el.querySelector("#ie-ext");
-  const st=el.querySelector("#ie-status"); fr.onload=()=>{ st.textContent="Done"; };
-  const NOEMBED=/(^|\.)(linkedin|facebook|instagram|x|twitter)\.com$/i;
-  const go=u=>{
-    u=u.trim(); if(!u)return; if(!/^https?:\/\//i.test(u)) u="https://"+u;
-    let h; try{ h=new URL(u); }catch(e){ st.textContent="The address is not valid."; return; }
-    url.value=h.href; ext.href=h.href;
-    if(!/(^|\.)brynnpark\.xyz$/i.test(h.hostname)){ st.textContent=h.hostname+" can't be shown inside this window. Opened in a new tab."; window.open(h.href,"_blank","noopener"); return; }
-    st.textContent="Opening "+h.href+"…"; fr.src=h.href;
+  const url = el.querySelector("#ie-url"), st = el.querySelector("#ie-status"), prog = el.querySelector("#ie-prog"), bar = prog.querySelector("b"), sugg = el.querySelector("#ie-sugg");
+  let tm = null, sel = -1;
+  const load = (msg = "Done") => { clearTimeout(tm); prog.hidden = false; bar.style.transition = "none"; bar.style.width = "0"; st.textContent = `Waiting for ${IE_HOME}/…`;
+    requestAnimationFrame(() => { bar.style.transition = ""; bar.style.width = "100%"; }); tm = setTimeout(() => { prog.hidden = true; st.textContent = msg; }, 650); };
+  const home = () => { url.value = IE_HOME; el.querySelector("#ie-page").scrollTop = 0; hideSugg(); load(); };
+  const go = u => {
+    hideSugg(); url.blur(); u = u.trim(); if (!u) return home(); if (!/^(https?:|mailto:)/i.test(u)) u = "https://" + u;
+    let h; try { h = new URL(u); } catch (e) { st.textContent = "The address is not valid."; return; }
+    if (/^(www\.)?brynnpark\.monster$/i.test(h.hostname) && (h.pathname === "/" || h.pathname === "")) return home();
+    ieOpen(h.href); url.value = IE_HOME;
+    st.textContent = /^mailto:/i.test(h.href) ? "Opening your email app…" : `Opened ${h.hostname} in a new tab.`;
   };
-  el.querySelector("#ie-go").onclick=()=>go(url.value); url.onkeydown=e=>{ if(e.key==="Enter") go(url.value); };
-  el.querySelectorAll("[data-ie]").forEach(b=>b.onclick=()=>go(b.dataset.ie)); go(url.value);
+  /* address bar suggestions, like typing in a real address bar */
+  const items = () => { const q = url.value.trim().toLowerCase(), all = [{ t:IE_TITLE, u:IE_HOME }, ...IE_LINKS.filter(l => l.u && !/^mailto:/.test(l.u))];
+    return (q && q !== IE_HOME.toLowerCase() ? all.filter(l => (l.u + " " + l.t).toLowerCase().includes(q.replace(/^https?:\/\//, ""))) : all).slice(0, 6); };
+  function showSugg(){
+    const list = items(), q = url.value.trim();
+    sugg.textContent = ""; sel = -1;
+    list.forEach(l => { const b = document.createElement("button"); b.type = "button"; b.dataset.u = l.u; b.setAttribute("role", "option");
+      const a = document.createElement("span"); a.textContent = l.u.replace(/^https:\/\//, "").replace(/\/$/, ""); const s = document.createElement("small"); s.textContent = l.t; b.append(a, s); sugg.append(b); });
+    if (q && q !== IE_HOME) { if (list.length) sugg.append(document.createElement("hr")); const b = document.createElement("button"); b.type = "button"; b.className = "goto"; b.dataset.u = q;
+      const a = document.createElement("span"); a.textContent = `Go to '${q}'`; const s = document.createElement("small"); s.textContent = "Enter"; b.append(a, s); sugg.append(b); }
+    sugg.hidden = !sugg.children.length; url.setAttribute("aria-expanded", String(!sugg.hidden));
+  }
+  function hideSugg(){ sugg.hidden = true; sel = -1; url.setAttribute("aria-expanded", "false"); }
+  const opts = () => [...sugg.querySelectorAll("button")];
+  url.addEventListener("input", showSugg);
+  /* clicking into the address bar selects the whole address, like a real browser */
+  let justFocused = false;
+  url.addEventListener("focus", () => { url.select(); justFocused = true; });
+  url.addEventListener("mouseup", e => { if (justFocused) { e.preventDefault(); url.select(); } justFocused = false; });
+  url.addEventListener("blur", () => setTimeout(hideSugg, 150));
+  url.addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); const o = opts()[sel]; go(o ? o.dataset.u : url.value); return; }
+    if (e.key === "Escape") { hideSugg(); return; }
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (sugg.hidden) showSugg(); const o = opts(); if (!o.length) return;
+      sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + o.length) % o.length; o.forEach((b, k) => b.classList.toggle("on", k === sel)); }
+  });
+  sugg.addEventListener("pointerdown", e => e.preventDefault());
+  sugg.addEventListener("click", e => { const b = e.target.closest("button"); if (b) go(b.dataset.u); });
+  el.querySelector("#ie-dd").onclick = () => { if (sugg.hidden) { url.focus(); showSugg(); } else hideSugg(); };
+  el.querySelector("#ie-go").onclick = () => go(url.value);
+  el.querySelector("#ie-refresh").onclick = () => load();
+  el.querySelector("#ie-stop").onclick = () => { clearTimeout(tm); prog.hidden = true; st.textContent = "Done"; };
+  el.querySelector("#ie-home").onclick = home;
+  el.querySelector("#ie-sitehome").onclick = home;
+  el.querySelector("#ie-fav").onclick = () => el.querySelector("#ie-favs").scrollIntoView({ behavior:"smooth", block:"start" });
+  el.querySelector("#ie-search").onsubmit = e => { e.preventDefault(); const q = el.querySelector("#ie-q").value.trim(); if (!q) return;
+    ieOpen("https://www.google.com/search?q=" + encodeURIComponent(q)); st.textContent = "Opened search results in a new tab."; };
+  el.querySelectorAll("[data-ie-ext]").forEach(a => a.addEventListener("click", () => { st.textContent = `Opened ${new URL(a.href).hostname} in a new tab.`; }));
+  load();
 }
 
 /* Resume */
@@ -1215,7 +1737,7 @@ function wireCalc(el){
 }
 function rSys(){
   const yrs=((Date.now()-new Date("2020-02-01"))/(365.25*864e5)).toFixed(1);
-  return `<h1>System Properties</h1><dl class="kv"><dt>System</dt><dd>BrynnOS XP / 98 · Version 2026</dd><dt>Registered to</dt><dd>${ME.name}</dd><dt>Location</dt><dd>${ME.location}</dd><dt>Processor</dt><dd>Kubernetes @ 3.2 GHz</dd><dt>Memory</dt><dd>2+ years of distributed-systems study</dd><dt>Uptime</dt><dd>${yrs} years since first CS class</dd></dl>
+  return `<h1>System Properties</h1><dl class="kv"><dt>System</dt><dd>BrynnOS XP · Version 2026</dd><dt>Registered to</dt><dd>${ME.name}</dd><dt>Location</dt><dd>${ME.location}</dd><dt>Processor</dt><dd>Kubernetes @ 3.2 GHz</dd><dt>Memory</dt><dd>2+ years of distributed-systems study</dd><dt>Uptime</dt><dd>${yrs} years since first CS class</dd></dl>
   <h3>Installed software</h3><div class="chips">${SKILLS.map(([n])=>`<span class="chip">${n}</span>`).join("")}</div>`;
 }
 
@@ -1268,7 +1790,7 @@ const APPS = {
   terminal:     { title:"MS-DOS Prompt", icon:"term", w:620, h:380, x:180, y:120, render:rTerm, flat:true, label:"Terminal" },
   minesweeper:  { title:"Minesweeper", icon:"mine", w:480, h:650, x:240, y:20, exact:true, render:rMine, flat:true, label:"Minesweeper" },
   computer:     { title:"My Computer", icon:"pc", w:720, h:440, x:200, y:70, render:rComputer, flat:true, label:"My Computer", wire:wireXe, status:()=>"7 object(s)" },
-  ie:           { title:"Internet Explorer", icon:"ie", w:780, h:560, x:170, y:30, render:rIE, flat:true, label:"Internet Explorer", wire:wireIE },
+  ie:           { title:"BrynnOS Home - Windows Internet Explorer", icon:"ie", w:820, h:580, x:150, y:20, render:rIE, flat:true, label:"Internet Explorer", wire:wireIE },
   resume:       { title:"Resume - WordPad", icon:"docCert", w:680, h:700, big:true, render:rResume, label:"Resume" },
   messenger:    { title:"Brynn - Guestbook", icon:"msn", w:420, h:480, x:300, y:60, render:rMsn, flat:true, label:"Messenger", wire:wireMsn },
   outlook:      { title:"Inbox - Outlook Express", icon:"mail", w:760, h:480, x:200, y:70, render:rOutlook, flat:true, label:"Outlook Express", wire:wireOl },
@@ -1400,18 +1922,6 @@ function resizable(el){
     const up = () => { st = null; document.body.classList.remove("resizing"); };
     h.addEventListener("pointerup", up); h.addEventListener("pointercancel", up);
   });
-}
-
-function wireTerm(){
-  const out = $("#termout"), box = $("#termbox");
-  $("#termform").onsubmit = e => {
-    e.preventDefault(); const v = $("#termin").value; $("#termin").value = "";
-    if (v.trim() === "clear") { out.innerHTML = ""; box.querySelector("pre").textContent = ""; return; }
-    const res = termRun(v);
-    out.insertAdjacentHTML("beforeend", `<pre><span class="p">C:\\BRYNN&gt; </span>${esc(v)}\n${esc(res)}\n</pre>`);
-    box.scrollTop = box.scrollHeight;
-  };
-  box.addEventListener("click", () => $("#termin").focus());
 }
 
 /* ---------- global clicks ---------- */
