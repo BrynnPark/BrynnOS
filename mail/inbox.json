@@ -1,0 +1,39 @@
+{
+  "_help": "Outlook Express messages. folder: Inbox (recommendations and feedback you received) or Sent Items (samples of things you wrote). body: plain text; leave a blank line (\\n\\n) between paragraphs. Optional: image (a file in media/), link and linkText.",
+  "messages": [
+    {
+      "folder": "Inbox",
+      "from": "Name or role of the person",
+      "role": "Senior TSE, Datadog",
+      "subject": "Thanks for BriefDog",
+      "date": "Oct 2026",
+      "body": "Paste a real quote from a teammate here.\n\nKeep it short: two or three sentences is plenty."
+    },
+    {
+      "folder": "Inbox",
+      "from": "VP, Support",
+      "role": "Datadog",
+      "subject": "Re: BriefDog demo",
+      "date": "Oct 2026",
+      "body": "Paste the feedback you received after the demo."
+    },
+    {
+      "folder": "Inbox",
+      "from": "LinkedIn recommendation",
+      "role": "Former manager",
+      "subject": "Recommendation",
+      "date": "2025",
+      "body": "Paste a LinkedIn recommendation here.",
+      "link": "https://www.linkedin.com/in/brynnpark/",
+      "linkText": "See it on LinkedIn"
+    },
+    {
+      "folder": "Sent Items",
+      "from": "Brynn Park",
+      "to": "Support leadership",
+      "subject": "Proposal: GSE Toolset",
+      "date": "2026",
+      "body": "A short, shareable version of a message you wrote, such as the GSE Toolset proposal summary. Remove anything internal."
+    }
+  ]
+}
