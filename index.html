@@ -886,6 +886,29 @@ button.xe-tn:hover{text-decoration:underline}button.xe-tn.on{background:#316ac5;
 /* window (system) menu */
 .ctx .wm-sym{display:inline-block;width:18px;margin-left:-16px;font-style:normal;font-size:11px;text-align:center}
 .ctx button small{float:right;margin-left:24px;font-weight:400;opacity:.75}
+/* ---------- Appearance: font size and icon size ---------- */
+.ap-prev{height:120px;padding:12px;background:#3a6ea5;display:grid;place-items:center}
+.ap-win{width:78%;background:var(--face);box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hi);padding:2px}
+body.xp .ap-win{border:2px solid #0a54e3;border-top:0;border-radius:6px 6px 0 0;padding:0;background:#ece9d8}
+.ap-tb{padding:3px 6px;color:#fff;font:700 12px var(--f-display);background:linear-gradient(90deg,var(--title-a),var(--title-b))}
+body.xp .ap-tb{background:linear-gradient(#0a62f3,#0844c4);border-radius:5px 5px 0 0;margin:0 -2px}
+.ap-body{display:flex;align-items:center;gap:12px;padding:8px;background:#fff;font:13px var(--f-display);color:#000}
+.ap-body p{margin:0}.ap-ic{display:flex;flex-direction:column;align-items:center;font-style:normal}.ap-ic i{font-style:normal;font-size:11px}.ap-ic svg{width:28px;height:28px}
+.ap-prev[data-font="large"] .ap-body,.ap-prev[data-font="large"] .ap-tb{font-size:15px}.ap-prev[data-font="xl"] .ap-body,.ap-prev[data-font="xl"] .ap-tb{font-size:17px}
+.ap-prev[data-icons="large"] .ap-ic svg{width:36px;height:36px}.ap-prev[data-icons="xl"] .ap-ic svg{width:44px;height:44px}
+.ap-l{width:72px}.ap-note{font-size:12px;color:var(--ink-soft)}
+/* font size: content areas, menus and labels grow (game boards and Paint keep their size) */
+body[data-font="large"]{--ui-z:1.15}body[data-font="xl"]{--ui-z:1.3}
+body[data-font] :is(.wbody:not(.flat),.wp-page,.np,.ie8-page,.xe-view,.xe-side,.term,.msn-log,.pp,.dt,.mp-dd,.wm-menu,.xe-mbar,.mp-menu,.smenu,.ctx,.clippy){zoom:var(--ui-z)}
+body[data-font] .tbar h2{font-size:calc(13px * var(--ui-z))}
+body[data-font] .task span,body[data-font] .tray{font-size:calc(13px * var(--ui-z))}
+body[data-font] .icon span{font-size:calc(13px * var(--ui-z))}
+/* icon size: desktop icons and their grid */
+body[data-icons="large"] .icons{grid-template-rows:repeat(auto-fill,110px);grid-auto-columns:104px}
+body[data-icons="large"] .icon svg{width:54px;height:54px}
+body[data-icons="xl"] .icons{grid-template-rows:repeat(auto-fill,128px);grid-auto-columns:120px}
+body[data-icons="xl"] .icon svg{width:68px;height:68px}
+body[data-font="xl"] .icons{grid-auto-columns:110px}body[data-font="xl"][data-icons="xl"] .icons{grid-auto-columns:128px}
 /* ---------- Windows 98 skin fixes ---------- */
 /* buttons reset with all:unset also lost their 3-D edge in the 98 skin; restore raised and pressed bevels */
 body:not(.xp) :is(.btn,.tbtn,.task,.ms-face,.ms-c).out{box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hi),inset -2px -2px var(--sh),inset 2px 2px var(--face-lt)}
@@ -1237,7 +1260,7 @@ function rDisplay(){
   const opt = (k, cls, name, note) => `<label class="in"><div class="mini ${cls}" aria-hidden="true"><div class="mw"></div><div class="mb"></div></div>
     <span class="nm"><input type="radio" name="skin" id="skin-${k}" value="${k}" ${cur===k?"checked":""}>${name} <small>${note}</small></span></label>`;
   return `<div class="dpx">
-  <div class="dp-tabs" role="tablist">${[["themes","Themes"],["desktop","Desktop"],["saver","Screen Saver"]].map(([k, l], i) => `<button type="button" role="tab" data-dpt="${k}" aria-selected="${i === 0}">${l}</button>`).join("")}</div>
+  <div class="dp-tabs" role="tablist">${[["themes","Themes"],["desktop","Desktop"],["saver","Screen Saver"],["appear","Appearance"]].map(([k, l], i) => `<button type="button" role="tab" data-dpt="${k}" aria-selected="${i === 0}">${l}</button>`).join("")}</div>
   <div class="dp-panel out" data-dpp="themes">
     <p>A theme is a background plus a set of sounds, icons, and other elements to help you personalize your computer.</p>
     <div class="dp">${opt("xp","wxp","Windows XP","default")}${opt("98","w98","Windows 98","classic")}</div></div>
@@ -1251,6 +1274,12 @@ function rDisplay(){
       <div class="dp-row"><select id="dp-ss" class="gm-select" aria-label="Screen saver">${SAVERS.map(([v, l]) => `<option value="${v}"${v === ss ? " selected" : ""}>${l}</option>`).join("")}</select>
         <button type="button" class="btn out" id="dp-ssprev">Preview</button></div>
       <div class="dp-row"><label for="dp-wait">Wait:</label><select id="dp-wait" class="gm-select" aria-label="Wait">${["1","3","5","10","15"].map(v => `<option value="${v}"${v === wait ? " selected" : ""}>${v}</option>`).join("")}</select><span>minutes</span></div></fieldset></div>
+  <div class="dp-panel out" data-dpp="appear" hidden>
+    <div class="ap-prev in" id="ap-prev" aria-hidden="true"><div class="ap-win"><div class="ap-tb">Active Window</div><div class="ap-body"><span class="ap-ic">${SVG.folder}<i>My Documents</i></span><p>Window Text</p></div></div></div>
+    <div class="dp-row"><label for="ap-font" class="ap-l">Font size:</label><select id="ap-font" class="gm-select" aria-label="Font size">${[["normal","Normal"],["large","Large Fonts"],["xl","Extra Large Fonts"]].map(([v, l]) => `<option value="${v}"${v === dpGet("brynnos-font", "normal") ? " selected" : ""}>${l}</option>`).join("")}</select></div>
+    <div class="dp-row"><label for="ap-icon" class="ap-l">Icon size:</label><select id="ap-icon" class="gm-select" aria-label="Icon size">${[["normal","Normal"],["large","Large Icons"],["xl","Extra Large Icons"]].map(([v, l]) => `<option value="${v}"${v === dpGet("brynnos-icons", "normal") ? " selected" : ""}>${l}</option>`).join("")}</select></div>
+    <p class="ap-note">Font size makes text in windows, menus and the desktop bigger. Icon size changes the desktop icons.</p>
+  </div>
   <div class="btnrow" style="justify-content:flex-end"><button class="btn out" data-act="skin-ok">OK</button><button class="btn out" data-act="dp-cancel">Cancel</button><button class="btn out" data-act="skin-apply">Apply</button></div>
   </div>`;
 }
@@ -1265,11 +1294,21 @@ function wireDisplay(el){
   const sp = el.querySelector("#dp-sprev"), ssSel = el.querySelector("#dp-ss");
   const showSaver = () => { sp.dataset.ss = ssSel.value; }; ssSel.addEventListener("change", showSaver); showSaver();
   el.querySelector("#dp-ssprev").onclick = () => { if (ssSel.value !== "none") runSaver(ssSel.value); };
+  const ap = el.querySelector("#ap-prev"), af = el.querySelector("#ap-font"), ai = el.querySelector("#ap-icon");
+  const prev = () => { ap.dataset.font = af.value; ap.dataset.icons = ai.value; }; af.addEventListener("change", prev); ai.addEventListener("change", prev); prev();
 }
 function applyDisplay(){
-  const w = document.querySelector("#dp-wall"), ss = document.querySelector("#dp-ss"), wt = document.querySelector("#dp-wait");
+  const w = document.querySelector("#dp-wall"), ss = document.querySelector("#dp-ss"), wt = document.querySelector("#dp-wait"), af = document.querySelector("#ap-font"), ai = document.querySelector("#ap-icon");
+  if (af && ai) setAppearance(af.value, ai.value);
   if (w) setWall(w.value);
   if (ss) { try { localStorage.setItem("brynnos-ss", ss.value); localStorage.setItem("brynnos-ss-wait", wt.value); } catch (e) {} saverIdle(); }
+}
+/* XP "Font size" and icon size: stored, applied as body attributes, and windows that fit their content refit */
+function setAppearance(font, icons){
+  if (font === "normal") delete document.body.dataset.font; else document.body.dataset.font = font;
+  if (icons === "normal") delete document.body.dataset.icons; else document.body.dataset.icons = icons;
+  try { localStorage.setItem("brynnos-font", font); localStorage.setItem("brynnos-icons", icons); } catch (e) {}
+  requestAnimationFrame(() => Object.entries(wins).forEach(([k, w]) => { if (APPS[k]?.fitH && k !== "display") { delete w.el.dataset.userSized; fitWinH(w.el); } }));
 }
 function setWall(v){ if (v) document.body.dataset.wall = v; else delete document.body.dataset.wall; try { localStorage.setItem("brynnos-wall", v); } catch (e) {} }
 /* ---- screen saver ---- */
@@ -2890,8 +2929,10 @@ function gmDD(sel){
   sel.addEventListener("change", label);
   sel.hidden = true; sel.after(wrap); label();
   /* as wide as the longest option, like a real combo box */
-  let w = 0; [...sel.options].forEach(o => { sp.textContent = o.textContent; w = Math.max(w, sp.offsetWidth); }); label();
-  if (w) b.style.minWidth = (w + 30) + "px";
+  const cs = getComputedStyle(sp), m = (gmDD.cv ||= document.createElement("canvas")).getContext("2d");
+  m.font = cs.font && cs.font !== "" ? cs.font : `${cs.fontSize} ${cs.fontFamily}`;
+  const w = Math.max(...[...sel.options].map(o => m.measureText(o.textContent).width)) + parseFloat(cs.paddingLeft || 0) + parseFloat(cs.paddingRight || 0);
+  if (w > 0) b.style.minWidth = Math.ceil(w + 32) + "px";
 }
 document.addEventListener("pointerdown", e => { document.querySelectorAll(".gm-dd").forEach(d => { const l = d.querySelector(".ms-dd-l"); if (!l.hidden && !d.contains(e.target)) { l.hidden = true; d.querySelector(".ms-dd-b").setAttribute("aria-expanded", "false"); } }); }, true);
 /* the Top 3 panel, shown over the game */
@@ -3655,7 +3696,7 @@ let skin = "xp";
 try { skin = localStorage.getItem("brynnos-skin-v2") || "xp"; } catch (e) {}
 if (location.hash === "#xp") skin = "xp"; else if (location.hash === "#win98") skin = "98";
 setSkin(skin);
-setWall(dpGet("brynnos-wall", "")); saverIdle();
+setWall(dpGet("brynnos-wall", "")); saverIdle(); setAppearance(dpGet("brynnos-font", "normal"), dpGet("brynnos-icons", "normal"));
 
 
 /* ---------- boot state: only README open ---------- */
