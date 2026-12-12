@@ -1,0 +1,60 @@
+{
+  "_help": "Media Player playlist. Put files in this media/ folder and list them below, top to bottom. type: video (mp4 in this folder), youtube (paste the video ID), photo (jpg/png in this folder) or post (a link). group sets the section title in the list. length is just a label.",
+  "items": [
+    {
+      "type": "video",
+      "group": "Demos",
+      "title": "BriefDog demo",
+      "file": "media/briefdog-demo.mp4",
+      "poster": "media/briefdog-demo.jpg",
+      "length": "0:45",
+      "summary": "A one-minute tour of BriefDog's KPI views, running on sample data."
+    },
+    {
+      "type": "video",
+      "group": "Demos",
+      "title": "GSE Toolset: install and update",
+      "file": "media/gse-toolset.mp4",
+      "poster": "media/gse-toolset.jpg",
+      "length": "1:00",
+      "summary": "Helper Dock installing a tool, showing versions and picking up an update."
+    },
+    {
+      "type": "youtube",
+      "group": "Talks",
+      "title": "A talk hosted on YouTube",
+      "youtube": "REPLACE_WITH_VIDEO_ID",
+      "length": "12:00",
+      "summary": "For long videos: upload to YouTube (unlisted is fine) and paste the ID from the link, the part after v=."
+    },
+    {
+      "type": "photo",
+      "group": "Talks",
+      "title": "Datadog Summit workshop",
+      "file": "media/summit-workshop.jpg",
+      "summary": "Co-facilitating a hands-on workshop for about 150 attendees."
+    },
+    {
+      "type": "photo",
+      "group": "Talks",
+      "title": "Customer seminar",
+      "file": "media/customer-seminar.jpg",
+      "summary": "Seminar for Korean customers with our Technical Enablement Manager."
+    },
+    {
+      "type": "photo",
+      "group": "Talks",
+      "title": "Difference Conference 2024",
+      "file": "media/difference-2024.jpg",
+      "summary": "Presenting a blockchain architecture project."
+    },
+    {
+      "type": "post",
+      "group": "Blog",
+      "title": "Tech blog",
+      "url": "https://tech.brynnpark.monster",
+      "image": "media/blog-cover.jpg",
+      "summary": "Write-ups on observability, Kubernetes and support tooling."
+    }
+  ]
+}
