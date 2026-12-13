@@ -20,6 +20,7 @@
   --text:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='24' viewBox='0 0 14 24'><path d='M3 2h3l1 1 1-1h3M7 3v18M3 22h3l1-1 1 1h3M5 12h4' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round'/><path d='M3 2h3l1 1 1-1h3M7 3v18M3 22h3l1-1 1 1h3M5 12h4' fill='none' stroke='black' stroke-width='1.2' stroke-linecap='round'/></svg>") 7 12, text;
   --ns:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='26' viewBox='0 0 14 26'><path d='M7 1.5L1.5 7.5h3.5v11H1.5L7 24.5l5.5-6H9v-11h3.5z' fill='white' stroke='black' stroke-width='1.2' stroke-linejoin='round'/></svg>") 7 13, ns-resize;
   --ew:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='14' viewBox='0 0 26 14'><path d='M1.5 7L7.5 1.5V5h11V1.5l6 5.5-6 5.5V9h-11v3.5z' fill='white' stroke='black' stroke-width='1.2' stroke-linejoin='round'/></svg>") 13 7, ew-resize;
+  --colsplit:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='20' viewBox='0 0 24 20'><path d='M1 10L7 4.5v4h3V1h4v7.5h3v-4l6 5.5-6 5.5v-4h-3V19h-4v-7.5H7v4z' fill='white' stroke='black' stroke-width='1.2' stroke-linejoin='round'/><path d='M12 2.5v15' stroke='black' stroke-width='1'/></svg>") 12 10, col-resize;
   --nwse:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'><path d='M2 2h8L7.2 4.8l10 10L20 12v8h-8l2.8-2.8-10-10L2 10z' fill='white' stroke='black' stroke-width='1.2' stroke-linejoin='round'/></svg>") 11 11, nwse-resize;
   --nesw:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'><path d='M20 2v8l-2.8-2.8-10 10L10 20H2v-8l2.8 2.8 10-10L12 2z' fill='white' stroke='black' stroke-width='1.2' stroke-linejoin='round'/></svg>") 11 11, nesw-resize;
   --cross:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='23' height='23' viewBox='0 0 23 23'><path d='M11.5 1v8M11.5 14v8M1 11.5h8M14 11.5h8' stroke='white' stroke-width='3.4' stroke-linecap='round'/><path d='M11.5 1v8M11.5 14v8M1 11.5h8M14 11.5h8' stroke='black' stroke-width='1.2' stroke-linecap='round'/></svg>") 11 11, crosshair;
@@ -874,9 +875,19 @@ body.xp .mbox-b,body.xp .mbox-r{background:#ece9d8}
 /* Details */
 .xe-view.v-details{display:block;padding:0}
 .xe-hd,.v-details .xe-i{display:grid;grid-template-columns:minmax(170px,1.3fr) 110px 140px var(--xe-sum,minmax(160px,2.5fr))}
+/* Projects and Career: narrower Name and Type so the Summary column has room */
+@media (min-width:641px){
+  .xe[data-xpath="C:\\Projects"] :is(.xe-hd,.v-details .xe-i){grid-template-columns:minmax(130px,.9fr) 84px 140px minmax(200px,3fr)}
+  .xe[data-xpath="C:\\Career"] :is(.xe-hd,.v-details .xe-i){grid-template-columns:minmax(170px,1fr) 84px 140px minmax(200px,3fr)}
+}
 .xe-hd{position:sticky;top:0;z-index:2;background:#ebeadb}
 .xe-hc{all:unset;box-sizing:border-box;padding:3px 8px;font:12px var(--f-display);color:#000;cursor:var(--arrow);border-right:1px solid #c7c5b2;border-bottom:1px solid #c7c5b2;box-shadow:inset 0 -2px #e2e0d0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .xe-hc:hover{background:#f7f7f1;box-shadow:inset 0 -2px #f9b119}
+.xe-hc{position:relative}
+.xe-rz{position:absolute;top:0;right:0;bottom:0;width:6px;cursor:var(--colsplit);z-index:1}
+body.xe-resizing,body.xe-resizing *{cursor:var(--colsplit)!important;user-select:none}
+@media (min-width:641px){.v-details.xe-cw :is(.xe-hd,.xe-i){grid-template-columns:var(--xe-cols)!important}}
+@media (max-width:640px){.xe-rz{display:none}}
 .xe-hc.up::after{content:" ▲";font-size:8px;color:#888}.xe-hc.dn::after{content:" ▼";font-size:8px;color:#888}
 .v-details .xe-g{margin:8px 8px 2px}
 .v-details .xe-i{align-items:center;padding:0;text-align:left;font-size:12px}
@@ -1996,12 +2007,24 @@ function wireXe(el, id){
   /* folders open in this window; documents, notes and apps open their own window. Shift opens a new window. */
   const go = (target, newWin) => { if (XE_FOLDERS.includes(target) && !newWin) xeNav(el, cur(), target); else if (XE_FOLDERS.includes(target) && wins[target]?.el === el) return; else openApp(target); };
   const open = (it, newWin) => { const [k, x] = it.open.split(":"); k === "item" ? openItem(x) : k === "msg" ? opts.onOpen?.(+x) : go(x, newWin); };
+  /* Details columns resize by dragging a header's right edge; widths live only as long as this window does */
+  let colW = null, lastSized = false;   /* the last column fills what's left unless it was dragged itself */
+  const applyColW = () => { view.classList.toggle("xe-cw", !!colW); if (colW) view.style.setProperty("--xe-cols", colW.map((w, i) => i === colW.length - 1 ? `minmax(${lastSized ? w : 80}px,1fr)` : w + "px").join(" ")); };
+  const colGrip = (h, ci) => { const g = lbEl("span", "xe-rz"); g.setAttribute("aria-hidden", "true");
+    g.addEventListener("pointerdown", e => { if (e.button !== 0 || isNarrow()) return; e.preventDefault(); e.stopPropagation();
+      const scale = h.getBoundingClientRect().width / h.offsetWidth || 1, x0 = e.clientX;
+      colW = [...h.children].map(c => c.offsetWidth); const w0 = colW[ci]; if (ci === colW.length - 1) lastSized = true;
+      try { g.setPointerCapture(e.pointerId); } catch (err) {} document.body.classList.add("xe-resizing");
+      const mv = ev => { colW[ci] = Math.max(40, Math.round(w0 + (ev.clientX - x0) / scale)); applyColW(); };
+      const up = () => { g.removeEventListener("pointermove", mv); document.body.classList.remove("xe-resizing"); };
+      g.addEventListener("pointermove", mv); g.addEventListener("pointerup", up, { once:true }); g.addEventListener("pointercancel", up, { once:true }); });
+    return g; };
   function render(){
     view.className = "xe-view v-" + mode; view.textContent = "";
     const q = filter.toLowerCase();
     let list = items.map((it, k) => ({ it, k })).filter(({ it }) => !q || `${it.name} ${it.sum || ""} ${it.type || ""}`.toLowerCase().includes(q));
     if (sortBy) list.sort((a, b) => String(a.it[sortBy] || "").localeCompare(String(b.it[sortBy] || ""), undefined, { numeric:true }) * (desc ? -1 : 1));
-    if (mode === "details") { const h = lbEl("div", "xe-hd"); cols.forEach(([k, l]) => { const b = lbEl("button", "xe-hc" + (sortBy === k ? (desc ? " dn" : " up") : ""), l); b.type = "button"; b.onclick = () => { if (sortBy === k) desc = !desc; else { sortBy = k; desc = false; } render(); }; h.append(b); }); view.append(h); }
+    if (mode === "details") { const h = lbEl("div", "xe-hd"); cols.forEach(([k, l], ci) => { const b = lbEl("button", "xe-hc" + (sortBy === k ? (desc ? " dn" : " up") : ""), l); b.type = "button"; b.onclick = e => { if (e.target.closest(".xe-rz")) return; if (sortBy === k) desc = !desc; else { sortBy = k; desc = false; } render(); }; b.append(colGrip(h, ci)); h.append(b); }); view.append(h); applyColW(); }
     /* sorting keeps the groups and sorts inside each one, so the categories never disappear */
     const useGroups = groups && items.some(i => i.group);
     const order = useGroups ? [...new Set(items.map(i => i.group))] : [null];
@@ -3633,8 +3656,8 @@ const rGames = () => rExplorer("C:\\Games", ["minesweeper","solitaire", ...GAMES
 const APPS = {
   readme:       { title:"README.txt - Notepad", icon:"readme", w:760, h:600, big:true, fitH:true, fitY:.38, render:rReadme, menu:true, label:"README.txt" },
   achievements: { title:"C:\\Achievements", icon:"trophy", w:960, h:460, big:true, fit:{ w:.75, h:.8, y:.05 }, render:rAchievements, wire:wireXe, flat:true, label:"Achievements" },
-  projects:     { title:"C:\\Projects", icon:"folder", w:720, h:440, x:200, y:80, render:()=>rExplorer("C:\\Projects", ITEMS.filter(i=>["Project","Research"].includes(i.cat)).map(itemEntry), { view:"tiles" }), wire:wireXe, flat:true, label:"Projects" },
-  career:       { title:"C:\\Career", icon:"folder", w:960, h:560, big:true, render:()=>rExplorer("C:\\Career", ITEMS.filter(i=>["Experience","Study","Education"].includes(i.cat)).map(itemEntry), { view:"tiles" }), wire:wireXe, flat:true, label:"Career" },
+  projects:     { title:"C:\\Projects", icon:"folder", w:960, h:440, x:200, y:80, render:()=>rExplorer("C:\\Projects", ITEMS.filter(i=>["Project","Research"].includes(i.cat)).map(itemEntry), { view:"details" }), wire:wireXe, flat:true, label:"Projects" },
+  career:       { title:"C:\\Career", icon:"folder", w:960, h:560, big:true, render:()=>rExplorer("C:\\Career", ITEMS.filter(i=>["Experience","Study","Education"].includes(i.cat)).map(itemEntry), { view:"details" }), wire:wireXe, flat:true, label:"Career" },
   skills:       { title:"Task Manager - Skills", icon:"task", w:620, h:760, big:true, fitH:true, render:rSkills, label:"Skills" },
   terminal:     { title:"MS-DOS Prompt", icon:"term", w:620, h:380, x:180, y:120, render:rTerm, flat:true, label:"Terminal" },
   minesweeper:  { title:"Minesweeper", icon:"mine", w:480, h:650, x:240, y:20, exact:true, fitH:true, render:rMine, flat:true, label:"Minesweeper" },
