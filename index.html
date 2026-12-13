@@ -3406,7 +3406,7 @@ function wireSudoku(el){
   el.querySelector(".sd-pad").onclick = e => { const b = e.target.closest("[data-n]"); if (b) put(+b.dataset.n); };
   const nb = el.querySelector("#sd-notes"); nb.onclick = () => { noteMode = !noteMode; nb.setAttribute("aria-pressed", String(noteMode)); };
   root.addEventListener("keydown", e => {
-    if (e.target.closest("select, .ms-dd")) return;
+    if (e.target.closest("select, .ms-dd, .gm-win")) return;
     const mv = { ArrowUp:-9, ArrowDown:9, ArrowLeft:-1, ArrowRight:1 }[e.key];
     if (mv) { e.preventDefault(); sel = (sel + mv + 81) % 81; draw(); return; }
     if (/^Digit[1-9]$|^Numpad[1-9]$/.test(e.code)) { e.preventDefault(); put(+e.code.slice(-1)); return; }
@@ -3622,7 +3622,7 @@ function wireHanoi(el){
       else { board.classList.remove("no"); void board.offsetWidth; board.classList.add("no"); held = null; } }
     draw(); };
   board.onclick = e => { const p = e.target.closest(".hn-peg"); if (p) { tap(+p.dataset.k); root.focus({ preventScroll:true }); } };
-  root.addEventListener("keydown", e => { if (/^Digit[1-3]$|^Numpad[1-3]$/.test(e.code)) { e.preventDefault(); tap(+e.code.slice(-1) - 1); } });
+  root.addEventListener("keydown", e => { if (e.target.closest(".gm-win")) return; if (/^Digit[1-3]$|^Numpad[1-3]$/.test(e.code)) { e.preventDefault(); tap(+e.code.slice(-1) - 1); } });
   el.querySelector("#hn-new").onclick = start; sel.onchange = () => { start(); gmFitSoon(el); }; start(); setTimeout(() => root.focus({ preventScroll:true }), 0);
 }
 
